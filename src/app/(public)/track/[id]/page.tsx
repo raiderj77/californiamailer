@@ -21,18 +21,18 @@ export default function TrackPage({ params }: { params: Promise<{ id: string }> 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { loadData(); }, [id]);
-
-  async function loadData() {
-    try {
-      const campaignData = await getCampaign(id);
-      if (!campaignData) { setError('Campaign not found'); setLoading(false); return; }
-      setCampaign(campaignData);
-      const trackingData = await getCampaignTracking(id);
-      setTracking(trackingData);
-    } catch (err) { console.error('Error:', err); setError('Error loading data'); } 
-    finally { setLoading(false); }
-  }
+  useEffect(() => {
+    (async () => {
+      try {
+        const campaignData = await getCampaign(id);
+        if (!campaignData) { setError('Campaign not found'); setLoading(false); return; }
+        setCampaign(campaignData);
+        const trackingData = await getCampaignTracking(id);
+        setTracking(trackingData);
+      } catch (err) { console.error('Error:', err); setError('Error loading data'); } 
+      finally { setLoading(false); }
+    })();
+  }, [id]);
 
   const currentStep = tracking ? statusSteps.findIndex(s => s.key === tracking.status) : 0;
   const isComplete = tracking?.status === 'in-homes';

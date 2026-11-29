@@ -11,16 +11,12 @@ export default function CalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date());
 
   useEffect(() => {
-    if (user) {
-      loadCampaigns();
-    }
-  }, [user]);
-
-  async function loadCampaigns() {
     if (!user) return;
-    const data = await getCampaigns(user.uid);
-    setCampaigns(data);
-  }
+    (async () => {
+        const data = await getCampaigns(user.uid);
+        setCampaigns(data);
+    })();
+  }, [user]);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();

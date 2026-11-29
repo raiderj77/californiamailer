@@ -9,8 +9,12 @@ import {
   where,
   orderBy,
   serverTimestamp,
+  type Timestamp,
 } from 'firebase/firestore';
 import { db } from './firebase';
+
+// Firestore timestamps are read back as Timestamp; callers may also pass a Date before write.
+type FirestoreDate = Timestamp | Date;
 
 // Types
 export interface Territory {
@@ -23,8 +27,8 @@ export interface Territory {
   status: 'active' | 'research' | 'inactive';
   notes: string;
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 // Territories
@@ -69,8 +73,8 @@ export interface Prospect {
   status: 'new' | 'contacted' | 'interested' | 'proposal' | 'closed' | 'lost';
   notes: string;
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 // Prospects
@@ -114,8 +118,8 @@ export interface Campaign {
   status: 'planning' | 'scheduled' | 'mailed' | 'completed';
   notes: string;
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 // Campaigns
@@ -156,8 +160,8 @@ export interface VATask {
   status: 'pending' | 'in-progress' | 'completed';
   dueDate: string;
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 // VA Tasks
@@ -196,8 +200,8 @@ export interface EmailTemplate {
   body: string;
   category: 'intro' | 'followup' | 'proposal' | 'other';
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 // Email Templates
@@ -238,7 +242,7 @@ export interface Activity {
   outcome: string;
   followUpDate: string;
   userId: string;
-  createdAt?: any;
+  createdAt?: FirestoreDate;
 }
 
 // Activities
@@ -286,7 +290,7 @@ export interface Reminder {
   relatedName: string;
   completed: boolean;
   userId: string;
-  createdAt?: any;
+  createdAt?: FirestoreDate;
 }
 
 // Reminders
@@ -334,8 +338,8 @@ export interface Invoice {
   dueDate: string;
   notes: string;
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 export interface InvoiceItem {
@@ -384,8 +388,8 @@ export interface Client {
   address: string;
   accessCode: string;
   userId: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 // Clients
@@ -436,7 +440,7 @@ export interface TeamMember {
   role: 'admin' | 'editor' | 'viewer';
   status: 'pending' | 'active';
   ownerId: string;
-  createdAt?: any;
+  createdAt?: FirestoreDate;
 }
 
 // Team Members
@@ -483,10 +487,10 @@ export interface CoopSpot {
   mailDate: string;
   households: number;
   reservedBy?: string;
-  reservedAt?: any;
-  paidAt?: any;
+  reservedAt?: FirestoreDate;
+  paidAt?: FirestoreDate;
   stripePaymentId?: string;
-  createdAt?: any;
+  createdAt?: FirestoreDate;
 }
 
 export async function getCoopSpots() {
@@ -539,7 +543,7 @@ export interface Offer {
   redemptions: number;
   views: number;
   isActive: boolean;
-  createdAt?: any;
+  createdAt?: FirestoreDate;
 }
 
 export async function getOffers() {
@@ -591,7 +595,7 @@ export interface Redemption {
   offerId: string;
   offerCode: string;
   businessName: string;
-  redeemedAt?: any;
+  redeemedAt?: FirestoreDate;
   customerName?: string;
   customerPhone?: string;
   customerEmail?: string;
@@ -625,10 +629,10 @@ export interface Proof {
   thumbnailUrl?: string;
   status: 'pending' | 'approved' | 'revision-requested';
   feedback?: string;
-  approvedAt?: any;
+  approvedAt?: FirestoreDate;
   approvedBy?: string;
-  sentAt?: any;
-  createdAt?: any;
+  sentAt?: FirestoreDate;
+  createdAt?: FirestoreDate;
 }
 
 export async function getProofs() {
@@ -687,8 +691,8 @@ export interface CampaignTracking {
   trackingNumber?: string;
   estimatedDelivery?: string;
   actualDelivery?: string;
-  createdAt?: any;
-  updatedAt?: any;
+  createdAt?: FirestoreDate;
+  updatedAt?: FirestoreDate;
 }
 
 export async function getCampaignTracking(campaignId: string) {
@@ -730,7 +734,7 @@ export interface Payment {
   coopSpotId?: string;
   invoiceId?: string;
   metadata?: Record<string, string>;
-  createdAt?: any;
+  createdAt?: FirestoreDate;
 }
 
 export async function getPayments() {

@@ -199,7 +199,7 @@ export default function PricingPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-2">✓ = EDDM Eligible (min 6.125" x 11")</p>
+              <p className="text-xs text-gray-400 mt-2">✓ = EDDM Eligible (min 6.125&quot; x 11&quot;)</p>
             </div>
 
             {/* Postage Rates Reference */}
@@ -609,8 +609,8 @@ export default function PricingPage() {
               <div>
                 <strong>EDDM Requirements:</strong>
                 <ul className="list-disc ml-4 mt-1">
-                  <li>Min size: 6.125" x 11" or 4.25" x 6" (letter)</li>
-                  <li>Max size: 12" x 15"</li>
+                  <li>Min size: 6.125&quot; x 11&quot; or 4.25&quot; x 6&quot; (letter)</li>
+                  <li>Max size: 12&quot; x 15&quot;</li>
                   <li>Min 200 pieces per mailing</li>
                   <li>Max 5,000 pieces/day/ZIP (Retail)</li>
                 </ul>

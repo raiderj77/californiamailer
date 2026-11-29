@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/AuthContext';
 import Sidebar from '@/components/Sidebar';
 import { useState } from 'react';
 import { parseCSV } from '@/lib/csv';
-import { addProspect, addTerritory } from '@/lib/firestore';
+import { addProspect, addTerritory, type Prospect, type Territory } from '@/lib/firestore';
 
 type ImportType = 'prospects' | 'territories';
 
@@ -58,7 +58,7 @@ export default function ImportPage() {
             city: row['City'] || row['city'] || '',
             territoryId: row['Territory ID'] || row['territoryId'] || '',
             territoryName: row['Territory'] || row['territoryName'] || '',
-            status: (row['Status'] || row['status'] || 'new') as any,
+            status: (row['Status'] || row['status'] || 'new') as Prospect['status'],
             notes: row['Notes'] || row['notes'] || '',
             userId: user.uid,
           });
@@ -70,7 +70,7 @@ export default function ImportPage() {
             cities: row['Cities'] || row['cities'] || '',
             households: parseInt(row['Households'] || row['households'] || '0') || 0,
             avgIncome: parseInt(row['Avg Income'] || row['avgIncome'] || row['avg_income'] || '0') || 0,
-            status: (row['Status'] || row['status'] || 'research') as any,
+            status: (row['Status'] || row['status'] || 'research') as Territory['status'],
             notes: row['Notes'] || row['notes'] || '',
             userId: user.uid,
           });

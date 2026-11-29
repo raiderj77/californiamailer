@@ -14,16 +14,16 @@ export default function ProofApprovalPage({ params }: { params: Promise<{ id: st
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<'approved' | 'revision' | null>(null);
 
-  useEffect(() => { loadProof(); }, [id]);
-
-  async function loadProof() {
-    try {
-      const data = await getProof(id);
-      if (!data) { setError('Proof not found'); setLoading(false); return; }
-      setProof(data);
-    } catch (err) { console.error('Error:', err); setError('Error loading proof'); } 
-    finally { setLoading(false); }
-  }
+  useEffect(() => {
+    (async () => {
+      try {
+        const data = await getProof(id);
+        if (!data) { setError('Proof not found'); setLoading(false); return; }
+        setProof(data);
+      } catch (err) { console.error('Error:', err); setError('Error loading proof'); } 
+      finally { setLoading(false); }
+    })();
+  }, [id]);
 
   async function handleApprove() {
     if (!proof?.id || !confirm('Approve this proof? This authorizes printing.')) return;

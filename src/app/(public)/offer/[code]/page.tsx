@@ -11,28 +11,26 @@ export default function OfferPage({ params }: { params: Promise<{ code: string }
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    loadOffer();
-  }, [code]);
-
-  async function loadOffer() {
-    try {
-      const data = await getOfferByCode(code);
-      if (!data) {
-        setError('Offer not found');
+    (async () => {
+      try {
+        const data = await getOfferByCode(code);
+        if (!data) {
+          setError('Offer not found');
+          setLoading(false);
+          return;
+        }
+        setOffer(data);
+        if (data.id) {
+          incrementOfferViews(data.id).catch(console.error);
+        }
+      } catch (err) {
+        console.error('Error:', err);
+        setError('Error loading offer');
+      } finally {
         setLoading(false);
-        return;
       }
-      setOffer(data);
-      if (data.id) {
-        incrementOfferViews(data.id).catch(console.error);
-      }
-    } catch (err) {
-      console.error('Error:', err);
-      setError('Error loading offer');
-    } finally {
-      setLoading(false);
-    }
-  }
+    })();
+  }, [code]);
 
   if (loading) {
     return (

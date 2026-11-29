@@ -13,22 +13,18 @@ export default function ReportsPage() {
   const [dateRange, setDateRange] = useState('all');
 
   useEffect(() => {
-    if (user) {
-      loadData();
-    }
+    (async () => {
+      if (!user) return;
+      const [c, p, i] = await Promise.all([
+        getCampaigns(user.uid),
+        getProspects(user.uid),
+        getInvoices(user.uid),
+      ]);
+      setCampaigns(c);
+      setProspects(p);
+      setInvoices(i);
+    })();
   }, [user]);
-
-  async function loadData() {
-    if (!user) return;
-    const [c, p, i] = await Promise.all([
-      getCampaigns(user.uid),
-      getProspects(user.uid),
-      getInvoices(user.uid),
-    ]);
-    setCampaigns(c);
-    setProspects(p);
-    setInvoices(i);
-  }
 
   // Revenue calculations
   const totalRevenue = invoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.total, 0);

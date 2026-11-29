@@ -13,24 +13,20 @@ export default function DashboardPage() {
   const [tasks, setTasks] = useState<VATask[]>([]);
 
   useEffect(() => {
-    if (user) {
-      loadData();
-    }
+    (async () => {
+      if (!user) return;
+      const [t, p, c, v] = await Promise.all([
+        getTerritories(user.uid),
+        getProspects(user.uid),
+        getCampaigns(user.uid),
+        getVATasks(user.uid),
+      ]);
+      setTerritories(t);
+      setProspects(p);
+      setCampaigns(c);
+      setTasks(v);
+    })();
   }, [user]);
-
-  async function loadData() {
-    if (!user) return;
-    const [t, p, c, v] = await Promise.all([
-      getTerritories(user.uid),
-      getProspects(user.uid),
-      getCampaigns(user.uid),
-      getVATasks(user.uid),
-    ]);
-    setTerritories(t);
-    setProspects(p);
-    setCampaigns(c);
-    setTasks(v);
-  }
 
   // Calculate stats
   const activeTerritories = territories.filter(t => t.status === 'active').length;

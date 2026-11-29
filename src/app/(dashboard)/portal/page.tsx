@@ -134,7 +134,7 @@ export default function PortalPage() {
       <main className="max-w-5xl mx-auto p-6">
         <div className="bg-white rounded-lg shadow-sm border p-6 mb-6">
           <h2 className="text-lg font-medium mb-2">Welcome, {client.name}!</h2>
-          <p className="text-gray-500">Here's the status of your direct mail campaigns.</p>
+          <p className="text-gray-500">Here&apos;s the status of your direct mail campaigns.</p>
         </div>
 
         {/* Campaigns */}

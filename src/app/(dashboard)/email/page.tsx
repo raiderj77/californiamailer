@@ -19,20 +19,16 @@ export default function EmailPage() {
   const [result, setResult] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
-    if (user) {
-      loadData();
-    }
+    (async () => {
+      if (!user) return;
+      const [p, t] = await Promise.all([
+        getProspects(user.uid),
+        getEmailTemplates(user.uid),
+      ]);
+      setProspects(p);
+      setTemplates(t);
+    })();
   }, [user]);
-
-  async function loadData() {
-    if (!user) return;
-    const [p, t] = await Promise.all([
-      getProspects(user.uid),
-      getEmailTemplates(user.uid),
-    ]);
-    setProspects(p);
-    setTemplates(t);
-  }
 
   function handleProspectSelect(prospectId: string) {
     const prospect = prospects.find(p => p.id === prospectId);

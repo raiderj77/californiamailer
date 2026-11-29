@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script run outside Next.js; CommonJS require is intentional here */
 const sharp = require('sharp');
 
 const svg = `<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">

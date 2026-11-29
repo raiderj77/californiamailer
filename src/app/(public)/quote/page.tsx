@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import PublicSiteShell from "@/components/PublicSiteShell";
 import Link from "next/link";
 const empty = {
@@ -13,22 +13,25 @@ const empty = {
   message: "",
 };
 export default function QuotePage() {
-  const [form, setForm] = useState(empty),
-    [sending, setSending] = useState(false),
-    [submitted, setSubmitted] = useState(false),
-    [error, setError] = useState("");
-  useEffect(() => {
+  const [form, setForm] = useState(() => {
+    // Initialize from URL params instead of an effect: same values, no cascading render.
+    if (typeof window === "undefined") return empty;
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service");
     const area = params.get("area");
-    if (area) setForm((f) => ({ ...f, city: area.slice(0, 80) }));
+    let initial = { ...empty };
+    if (area) initial = { ...initial, city: area.slice(0, 80) };
     if (service && ["eddm", "design", "solo", "coop"].includes(service))
-      setForm((f) => ({
-        ...f,
+      initial = {
+        ...initial,
         serviceType: service,
         quantity: service === "coop" ? "1" : "2500",
-      }));
-  }, []);
+      };
+    return initial;
+  }),
+    [sending, setSending] = useState(false),
+    [submitted, setSubmitted] = useState(false),
+    [error, setError] = useState("");
   function field(key: keyof typeof empty, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
   }

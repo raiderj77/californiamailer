@@ -20,25 +20,23 @@ export default function RedeemPage({ params }: { params: Promise<{ code: string 
   });
 
   useEffect(() => {
-    loadOffer();
-  }, [code]);
-
-  async function loadOffer() {
-    try {
-      const data = await getOfferByCode(code);
-      if (!data) {
-        setError('Offer not found');
+    (async () => {
+      try {
+        const data = await getOfferByCode(code);
+        if (!data) {
+          setError('Offer not found');
+          setLoading(false);
+          return;
+        }
+        setOffer(data);
+      } catch (err) {
+        console.error('Error:', err);
+        setError('Error loading offer');
+      } finally {
         setLoading(false);
-        return;
       }
-      setOffer(data);
-    } catch (err) {
-      console.error('Error:', err);
-      setError('Error loading offer');
-    } finally {
-      setLoading(false);
-    }
-  }
+    })();
+  }, [code]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

@@ -226,7 +226,7 @@ export default function EDDMPage() {
             <ul className="text-sm text-yellow-700 space-y-1">
               <li>• Current EDDM Retail postage rate: $0.223 per piece</li>
               <li>• Minimum 200 pieces, maximum 5,000 pieces per ZIP per day</li>
-              <li>• Mail pieces must be between 6.125" x 11" and 12" x 15"</li>
+              <li>• Mail pieces must be between 6.125&quot; x 11&quot; and 12&quot; x 15&quot;</li>
               <li>• No mailing list required - reaches every address on selected routes</li>
             </ul>
           </div>

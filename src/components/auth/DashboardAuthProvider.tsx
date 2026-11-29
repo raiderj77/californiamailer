@@ -1,17 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 
 // This will be lazy loaded
-let auth: any = null;
+let auth: Auth | null = null;
 
 async function getAuth() {
   if (!auth) {
     const { auth: firebaseAuth } = await import('@/lib/firebase');
     auth = firebaseAuth;
   }
-  return auth;
+  return auth as Auth;
 }
 
 export function DashboardAuthProvider({ children }: { children: React.ReactNode }) {
