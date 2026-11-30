@@ -43,7 +43,12 @@ test('unverified comparison article redirects to the current service page', () =
   const sitemap = read('next-sitemap.config.js');
   assert.match(config, /source: '\/blog\/best-direct-mail-monterey-county'/);
   assert.match(config, /destination: '\/services'/);
-  assert.match(sitemap, /'\/blog\/\*'/);
+  // Blog retirement lifted 2026-11-30 after same-day source verification of the
+  // pricing and comparison claims: the section is no longer sitemap-excluded,
+  // and the source-verified Salinas article is listed. The old unverified
+  // article above stays individually redirected.
+  assert.doesNotMatch(sitemap, /'\/blog\/\*'/);
+  assert.match(sitemap, /'\/blog\/postcard-advertising-in-salinas'/);
 });
 
 test('homepage uses one stable root canonical and retires the legacy home URL', () => {
