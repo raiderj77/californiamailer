@@ -46,6 +46,19 @@ export default function BlogIndex() {
         </article>
         <article>
           <h2>
+            <Link href="/blog/advertising-in-marina">
+              Advertising in Marina: How Marina Businesses Reach Nearby Shoppers
+            </Link>
+          </h2>
+          <p>
+            The honest guide for Marina businesses: the current $199
+            Community Card mails to about 2,443 North Salinas homes, not
+            Marina homes, and a dedicated EDDM plan is the route for mail
+            delivered in Marina itself. Published December 1, 2026.
+          </p>
+        </article>
+        <article>
+          <h2>
             <Link href="/blog/eddm-vs-community-card-monterey-county">
               EDDM vs the Community Card for Monterey County Businesses
             </Link>
