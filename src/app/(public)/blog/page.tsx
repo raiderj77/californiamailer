@@ -33,6 +33,19 @@ export default function BlogIndex() {
         </article>
         <article>
           <h2>
+            <Link href="/blog/advertising-in-north-salinas">
+              Advertising in North Salinas: How to Reach About 2,443 Homes
+            </Link>
+          </h2>
+          <p>
+            The Phase 1 geography itself: who the roughly 2,443 North
+            Salinas homes are right for, what a $199 Community Card slot
+            covers, and when a different route plan is the honest call.
+            Published December 1, 2026.
+          </p>
+        </article>
+        <article>
+          <h2>
             <Link href="/blog/eddm-vs-community-card-monterey-county">
               EDDM vs the Community Card for Monterey County Businesses
             </Link>
