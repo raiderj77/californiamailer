@@ -59,6 +59,19 @@ export default function BlogIndex() {
         </article>
         <article>
           <h2>
+            <Link href="/blog/advertising-in-seaside">
+              Advertising in Seaside: How Seaside Businesses Reach Nearby Shoppers
+            </Link>
+          </h2>
+          <p>
+            The honest guide for Seaside businesses: the current $199
+            Community Card mails to about 2,443 North Salinas homes, not
+            Seaside homes, and a dedicated EDDM plan is the route for mail
+            delivered in Seaside itself. Published December 1, 2026.
+          </p>
+        </article>
+        <article>
+          <h2>
             <Link href="/blog/eddm-vs-community-card-monterey-county">
               EDDM vs the Community Card for Monterey County Businesses
             </Link>
