@@ -31,6 +31,18 @@ export default function BlogIndex() {
             Published November 30, 2026.
           </p>
         </article>
+        <article>
+          <h2>
+            <Link href="/blog/eddm-vs-community-card-monterey-county">
+              EDDM vs the Community Card for Monterey County Businesses
+            </Link>
+          </h2>
+          <p>
+            The honest side-by-side: $635.18 in EDDM postage alone for about
+            2,443 homes versus the $199 shared Community Card slot, and when
+            each one is the right call. Published November 30, 2026.
+          </p>
+        </article>
       </section>
     </PublicSiteShell>
   );
