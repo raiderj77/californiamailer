@@ -98,6 +98,13 @@ module.exports = {
     });
 
     result.push({
+      loc: '/blog/advertising-in-monterey',
+      changefreq: 'monthly',
+      priority: 0.8,
+      lastmod: new Date().toISOString(),
+    });
+
+    result.push({
       loc: '/coop-board',
       changefreq: 'daily', // Updates frequently with new spots
       priority: 0.9,

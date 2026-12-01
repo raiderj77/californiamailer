@@ -72,6 +72,19 @@ export default function BlogIndex() {
         </article>
         <article>
           <h2>
+            <Link href="/blog/advertising-in-monterey">
+              Advertising in Monterey: How Monterey Businesses Reach Nearby Shoppers
+            </Link>
+          </h2>
+          <p>
+            The honest guide for Monterey businesses: the current $199
+            Community Card mails to about 2,443 North Salinas homes, not
+            Monterey homes, and a dedicated EDDM plan is the route for mail
+            delivered in Monterey itself. Published December 1, 2026.
+          </p>
+        </article>
+        <article>
+          <h2>
             <Link href="/blog/eddm-vs-community-card-monterey-county">
               EDDM vs the Community Card for Monterey County Businesses
             </Link>
