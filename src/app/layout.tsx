@@ -43,6 +43,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
+      <script defer src="https://yfd-umami.vercel.app/script.js" data-website-id="10996bb9-7a87-4101-ad58-0fcfd26b2be2"></script>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {children}
