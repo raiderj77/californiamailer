@@ -37,6 +37,8 @@ export default function PublicSiteShell({
           <Link href="/quote">Contact & quotes</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Website terms</Link>
+          <Link href="/disclosure">Disclosure</Link>
+          <Link href="/cookies">Cookies</Link>
         </nav>
         <p className="cm-fine">
           Every Door Direct Mail® and USPS® are trademarks of the United
