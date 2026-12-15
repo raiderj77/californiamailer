@@ -13,6 +13,14 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // plan.californiamailer.com is attached to this project on Vercel;
+        // send every request on that host to the in-repo planner at /plan.
+        source: '/:path*',
+        has: [{ type: 'host', value: 'plan.californiamailer.com' }],
+        destination: 'https://californiamailer.com/plan',
+        permanent: true,
+      },
+      {
         source: '/home',
         destination: '/',
         permanent: true,

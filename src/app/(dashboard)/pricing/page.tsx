@@ -164,7 +164,53 @@ export default function PricingPage() {
   }
 
   if (!user) {
-    return <div className="min-h-screen flex items-center justify-center"><p>Please sign in</p></div>;
+    // Public pricing view: a logged-out visitor sees the real current
+    // prices here. The internal calculators below stay sign-in only.
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <div className="max-w-3xl mx-auto px-6 py-12">
+          <p className="text-sm font-semibold tracking-wide text-blue-600">CALIFORNIAMAILER · PRICING</p>
+          <h1 className="text-3xl font-bold text-gray-900 mt-2">Current pricing</h1>
+          <p className="text-gray-600 mt-3">
+            Questions first? Call{' '}
+            <a className="text-blue-600 underline" href="tel:+18317896052">(831) 789-6052</a>{' '}
+            or email{' '}
+            <a className="text-blue-600 underline" href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.
+          </p>
+
+          <div className="bg-white rounded-lg shadow-sm border p-6 mt-8">
+            <p className="text-xs font-semibold tracking-wide text-gray-500">SHARED · CURRENT CARD</p>
+            <h2 className="text-xl font-bold text-gray-900 mt-1">North Salinas · about 2,443 homes</h2>
+            <p className="text-3xl font-bold text-gray-900 mt-2">$199 <span className="text-base font-medium text-gray-500">per advertiser</span></p>
+            <p className="text-gray-600 mt-2">
+              One equal ad slot on the current 16-slot 6 × 11 co-op postcard.
+              One advertiser per industry per card, subject to review. Basic ad
+              design and offer help, one revision, and written proof approval
+              are included.
+            </p>
+            <p className="mt-4">
+              <a className="text-blue-600 underline" href="/plan">Plan your mailing</a>
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-sm border p-6 mt-6">
+            <p className="text-xs font-semibold tracking-wide text-gray-500">SHARED · BIGGER MAILINGS · PLANNED</p>
+            <h2 className="text-xl font-bold text-gray-900 mt-1">9 × 12 card · about 5,000 to 10,000 homes</h2>
+            <p className="text-3xl font-bold text-gray-900 mt-2">$499–$799 <span className="text-base font-medium text-gray-500">per advertiser</span></p>
+            <p className="text-gray-600 mt-2">
+              Planned only. These are indicative planning prices for a later,
+              bigger mailing, not prices you can buy today. Final routes,
+              household counts, and total cost must be confirmed in writing
+              before any purchase.
+            </p>
+          </div>
+
+          <p className="text-sm text-gray-400 mt-8">
+            Account holders: the pricing calculators appear here after you sign in.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (
