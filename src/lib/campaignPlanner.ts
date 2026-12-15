@@ -1,1 +1,1 @@
-export const CAMPAIGN_PLANNER_URL = "https://plan.californiamailer.com/";
+export const CAMPAIGN_PLANNER_URL = "/plan";
