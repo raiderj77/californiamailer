@@ -23,8 +23,8 @@ export default function Services() {
           {[
             [
               "coop",
-              "9 × 12 co-op postcard",
-              "Share a 9 × 12 postcard with 16 equal ad slots total and one advertiser per industry per card.",
+              "North Salinas co-op postcard",
+              "$199 per advertiser on the current 6 × 11 shared card. Register interest; this does not reserve an ad slot.",
               "Your business category, target community, offer, proposed household reach, and design needs. Initial co-op interest is for Salinas, Castroville, and nearby Monterey County neighborhoods. Exact local routes and availability are unconfirmed.",
             ],
             [
@@ -47,9 +47,19 @@ export default function Services() {
               <p>{scope}</p>
               <a
                 className="cm-button"
-                href={id === "design" ? "/quote?service=design" : CAMPAIGN_PLANNER_URL}
+                href={
+                  id === "design"
+                    ? "/quote?service=design"
+                    : id === "solo"
+                      ? "/quote?service=eddm"
+                      : CAMPAIGN_PLANNER_URL
+                }
               >
-                {id === "design" ? "Request design & print support" : "Plan my mailing"}
+                {id === "design"
+                  ? "Request design & print support"
+                  : id === "solo"
+                    ? "Request a dedicated EDDM quote"
+                    : "Plan a co-op mailing"}
               </a>
             </article>
           ))}
