@@ -26,7 +26,7 @@ test('analytics is disabled until a documented consent implementation exists', (
 
 test('public claims exclude fabricated social proof and disconnected contact details', () => {
   const home = read('src/app/(public)/home/page.tsx');
-  const quote = read('src/app/(public)/quote/page.tsx');
+  const quote = read('src/app/(public)/quote/QuoteForm.tsx');
   assert.doesNotMatch(home, /500K\+|850\+|4\.4%|What Our Clients Say|555-0100/);
   assert.doesNotMatch(quote, /Recent Campaigns|555-0100/);
 });
