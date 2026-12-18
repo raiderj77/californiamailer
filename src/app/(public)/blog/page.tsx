@@ -4,7 +4,7 @@ import PublicSiteShell from "@/components/PublicSiteShell";
 export const metadata = {
   title: "Advertiser Guides | CaliforniaMailer",
   description:
-    "Plain-language guides to postcard advertising and direct mail for Monterey County businesses, from CaliforniaMailer.",
+    "Plain-language guides to postcard advertising and direct mail for Monterey County businesses and dedicated mailers across California.",
   alternates: { canonical: "/blog" },
 };
 
@@ -15,10 +15,24 @@ export default function BlogIndex() {
         <p className="cm-eyebrow">ADVERTISER GUIDES</p>
         <h1>Guides for local advertisers</h1>
         <p className="cm-lead">
-          How shared postcard advertising works, what it costs, and how it
-          compares with mailing on your own, checked against the source
-          prices.
+          How to plan a dedicated mailing across California, measure local postcard response, and compare shared and solo mailings.
         </p>
+        <article>
+          <h2>
+            <Link href="/blog/eddm-quote-checklist-california">
+              What to send for an Every Door Direct Mail quote in California
+            </Link>
+          </h2>
+          <p>A statewide checklist for comparing dedicated mailing quotes.</p>
+        </article>
+        <article>
+          <h2>
+            <Link href="/blog/track-postcard-advertising-monterey-county">
+              How Monterey County businesses can track postcard advertising
+            </Link>
+          </h2>
+          <p>Set a measurable offer and track responses through completed sales.</p>
+        </article>
         <article>
           <h2>
             <Link href="/blog/postcard-advertising-in-salinas">
