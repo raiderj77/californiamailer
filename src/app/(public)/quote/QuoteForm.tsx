@@ -14,7 +14,7 @@ const empty = {
   message: "",
 };
 export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
-  const [form, setForm] = useState({ ...empty, ...initial }),
+  const [form, setForm] = useState<typeof empty>({ ...empty, ...initial }),
     [sending, setSending] = useState(false),
     [submitted, setSubmitted] = useState(false),
     [error, setError] = useState("");
