@@ -48,9 +48,9 @@ export default function MontereyCountyPostcardTracking() {
         <h2>Keep the first test small enough to learn from</h2>
         <p>Write down how long you&apos;ll track replies and what result would make you repeat the offer. Check in at the end of that window and keep counting later responses separately. If people responded but didn&apos;t book, fix the handoff before paying to reach more homes. If few responded, review the offer, the target area, and how easy the card was to act on before changing everything at once.</p>
         <p>
-          <Link className="cm-button" href="/quote">Ask about postcards for your Monterey County community</Link>
+          <Link className="cm-button" href="/quote?service=eddm">Request a quote for your Monterey County routes</Link>
         </p>
-        <p>Choose the mailing type in the form, then tell us where you want the card to go and what you want readers to do. Routes, sizes, pricing, and mailing dates vary; a quote request is not an order or a reservation.</p>
+        <p>For delivery outside the current shared-card area, request a dedicated mailing quote. Tell us where you want the card to go and what you want readers to do. Routes, sizes, pricing, and mailing dates vary. A quote request is not an order or a reservation.</p>
         <p><Link href="/blog">Back to the advertiser guides</Link></p>
       </article>
     </PublicSiteShell>
