@@ -125,6 +125,13 @@ module.exports = {
       lastmod: new Date().toISOString(),
     });
 
+    for (const loc of [
+      '/blog/eddm-quote-checklist-california',
+      '/blog/track-postcard-advertising-monterey-county',
+    ]) {
+      result.push({ loc, changefreq: 'monthly', priority: 0.8 });
+    }
+
     // City/Area pages
     const cities = [
       'salinas',
