@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import axe from 'axe-core';
 const base = process.argv[2] || 'http://127.0.0.1:3129';
-const planner = 'https://plan.californiamailer.com/';
+const planner = '/plan';
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Local QA only');
 await mkdir('qa', { recursive: true });
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
