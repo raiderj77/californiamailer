@@ -19,7 +19,7 @@ export default function PublicSiteShell({
           <Link href="/coop-board">Co-op postcards</Link>
           <Link href="/services">Services</Link>
           <Link href="/#how-it-works">How it works</Link>
-          <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan my mailing</a>
+          <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
         </nav>
       </header>
       <main id="main-content">{children}</main>
@@ -35,6 +35,7 @@ export default function PublicSiteShell({
         <nav aria-label="Footer navigation">
           <Link href="/services">Services</Link>
           <Link href="/quote">Contact & quotes</Link>
+          <Link href="/blog">Mailing guides</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Website terms</Link>
           <Link href="/disclosure">Disclosure</Link>
