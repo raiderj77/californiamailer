@@ -6,7 +6,7 @@ const base = process.argv[2] || 'http://127.0.0.1:3136';
 const target = new URL(base);
 assert.ok(['127.0.0.1', 'localhost'].includes(target.hostname), 'Local QA only');
 await mkdir('qa-safety', { recursive: true });
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 try {
   const context = await browser.newContext();
   const blocked = [];

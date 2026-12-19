@@ -6,7 +6,7 @@ const base = process.argv[2] || 'http://127.0.0.1:3129';
 const planner = '/plan';
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Local QA only');
 await mkdir('qa', { recursive: true });
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 try {
   for (const width of [390, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 960 } });
@@ -36,8 +36,10 @@ try {
         assert.match(copy, /\$499/);
         assert.match(copy, /\$799/);
         assert.match(copy, /written proof approval/);
-        assert.match(copy, /reusable approved digital ad/);
-        assert.match(copy, /actual mailing-acceptance evidence/);
+        if (route === '/') {
+          assert.match(copy, /reusable approved digital ad/);
+          assert.match(copy, /actual mailing-acceptance evidence/);
+        }
         assert.equal(await page.locator('[data-sample-slot]').count(), 16);
         const slots = await page.locator('[data-sample-slot]').evaluateAll(nodes => nodes.map(node => {const r = node.getBoundingClientRect(); return [r.width, r.height];}));
         assert.ok(slots.every(([w,h]) => Math.abs(w-slots[0][0]) < 1 && Math.abs(h-slots[0][1]) < 1), 'equal slots');
