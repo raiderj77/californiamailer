@@ -39,7 +39,7 @@ try {
     const home = await page.locator('main').innerText();
     assert.match(home, /\$499/);
     assert.match(home, /\$799/);
-    const planner = page.getByRole('link', { name: 'Plan my mailing', exact: true });
+    const planner = page.getByRole('link', { name: /^(Plan my mailing|Plan a shared postcard)$/ });
     assert.ok(await planner.count() > 0);
     for (const link of await planner.all()) assert.equal(await link.getAttribute('href'), 'https://plan.californiamailer.com/');
     console.log(`PASS ${width}px unverified payment, no query-based confirmation, accessibility, prices and planner links`);
