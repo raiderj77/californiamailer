@@ -55,11 +55,18 @@ export default function PlanPage() {
   return (
     <PublicSiteShell>
       <section className="cm-section">
-        <p className="cm-eyebrow">CAMPAIGN PLANNER</p>
-        <h1>Plan your mailing.</h1>
+        <p className="cm-eyebrow">SHARED POSTCARD PLANNER</p>
+        <h1>Plan a shared postcard.</h1>
         <p className="cm-lead">
-          Start with the current card, send a short interest brief, and add
-          detail only if you want to. No payment, no reserved slot.
+          Register interest in a local co-op mailing, starting with the current
+          North Salinas card. No payment or reserved slot.
+        </p>
+        <p>
+          Want a postcard just for your business?{" "}
+          <Link className="cm-text-link" href="/quote?service=eddm">
+            Get a dedicated mail quote
+          </Link>
+          .
         </p>
         <p>
           Questions first? Call{" "}

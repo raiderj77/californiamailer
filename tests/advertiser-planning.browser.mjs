@@ -3,10 +3,10 @@ import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import axe from 'axe-core';
 const base = process.argv[2] || 'http://127.0.0.1:3129';
-const planner = 'https://plan.californiamailer.com/';
+const planner = '/plan';
 assert.ok(['127.0.0.1', 'localhost'].includes(new URL(base).hostname), 'Local QA only');
 await mkdir('qa', { recursive: true });
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 try {
   for (const width of [390, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 960 } });
@@ -28,7 +28,7 @@ try {
       assert.equal(await page.locator('main').count(), 1, route);
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://californiamailer.com' + (route === '/' ? '' : route));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `${route} ${width} overflow`);
-      const links = await page.getByRole('link', { name: 'Plan my mailing', exact: true }).all();
+      const links = await page.getByRole('link', { name: /^(Plan my mailing|Plan a shared postcard)$/ }).all();
       assert.ok(links.length > 0);
       for (const link of links) assert.equal(await link.getAttribute('href'), planner);
       assert.equal(await page.locator('a[href*="chatgpt.site"]').count(), 0, `${route} no fallback CTA`);
@@ -36,8 +36,10 @@ try {
         assert.match(copy, /\$499/);
         assert.match(copy, /\$799/);
         assert.match(copy, /written proof approval/);
-        assert.match(copy, /reusable approved digital ad/);
-        assert.match(copy, /actual mailing-acceptance evidence/);
+        if (route === '/') {
+          assert.match(copy, /reusable approved digital ad/);
+          assert.match(copy, /actual mailing-acceptance evidence/);
+        }
         assert.equal(await page.locator('[data-sample-slot]').count(), 16);
         const slots = await page.locator('[data-sample-slot]').evaluateAll(nodes => nodes.map(node => {const r = node.getBoundingClientRect(); return [r.width, r.height];}));
         assert.ok(slots.every(([w,h]) => Math.abs(w-slots[0][0]) < 1 && Math.abs(h-slots[0][1]) < 1), 'equal slots');
@@ -46,6 +48,10 @@ try {
       const violations = await page.evaluate(async () => (await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})).violations.filter(v => ['serious','critical'].includes(v.impact)).map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })));
       assert.deepEqual(violations, [], `${route} ${width} accessibility`);
       if (route === '/') {
+        const hero = page.locator('.cm-advertiser-hero');
+        assert.equal(await hero.getByRole('link', { name: 'Plan a shared postcard', exact: true }).getAttribute('href'), planner);
+        assert.equal(await hero.getByRole('link', { name: 'Get a dedicated mail quote', exact: true }).getAttribute('href'), '/quote?service=eddm');
+        assert.match(await page.locator('#sample').innerText(), /current \$199 North Salinas offer is a separate 6 × 11 card/);
         await page.locator('summary').first().click();
         assert.equal(await page.locator('details').first().getAttribute('open'), '');
         await page.locator('summary').first().click();
@@ -55,6 +61,12 @@ try {
       }
       console.log(`PASS ${width}px ${route}`);
     }
+    await page.goto(base + '/plan', { waitUntil: 'networkidle' });
+    assert.equal(await page.getByRole('heading', { name: 'Plan a shared postcard.' }).count(), 1);
+    await page.locator('main').getByRole('link', { name: 'Get a dedicated mail quote' }).click();
+    await page.waitForURL('**/quote?service=eddm');
+    await page.waitForFunction(() => document.querySelector('#quote-service')?.value === 'eddm');
+    assert.equal(await page.locator('#quote-area').inputValue(), '');
     await page.goto(base + '/services', { waitUntil: 'networkidle' });
     const design = page.locator('#design').getByRole('link', { name: 'Request design & print support', exact: true });
     assert.equal(await design.getAttribute('href'), '/quote?service=design');

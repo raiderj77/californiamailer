@@ -40,8 +40,7 @@ export default function BlogIndex() {
             </Link>
           </h2>
           <p>
-            The $199 Community Card slot, the 2,443 North Salinas homes it
-            reaches, and the honest math against doing EDDM yourself.
+            The $199 Community Card slot, the planned reach of about 2,443 North Salinas homes, and how the cost compares with doing EDDM yourself.
             Published November 30, 2026.
           </p>
         </article>
@@ -66,7 +65,7 @@ export default function BlogIndex() {
           </h2>
           <p>
             The honest guide for Marina businesses: the current $199
-            Community Card mails to about 2,443 North Salinas homes, not
+            Community Card is planned for about 2,443 North Salinas homes, not
             Marina homes, and a dedicated EDDM plan is the route for mail
             delivered in Marina itself. Published December 1, 2026.
           </p>
@@ -79,7 +78,7 @@ export default function BlogIndex() {
           </h2>
           <p>
             The honest guide for Seaside businesses: the current $199
-            Community Card mails to about 2,443 North Salinas homes, not
+            Community Card is planned for about 2,443 North Salinas homes, not
             Seaside homes, and a dedicated EDDM plan is the route for mail
             delivered in Seaside itself. Published December 1, 2026.
           </p>
@@ -92,7 +91,7 @@ export default function BlogIndex() {
           </h2>
           <p>
             The honest guide for Monterey businesses: the current $199
-            Community Card mails to about 2,443 North Salinas homes, not
+            Community Card is planned for about 2,443 North Salinas homes, not
             Monterey homes, and a dedicated EDDM plan is the route for mail
             delivered in Monterey itself. Published December 1, 2026.
           </p>
@@ -104,9 +103,7 @@ export default function BlogIndex() {
             </Link>
           </h2>
           <p>
-            The honest side-by-side: $635.18 in EDDM postage alone for about
-            2,443 homes versus the $199 shared Community Card slot, and when
-            each one is the right call. Published November 30, 2026.
+            Compare an example EDDM postage estimate for about 2,443 homes with the $199 shared Community Card slot. Published November 30, 2026.
           </p>
         </article>
       </section>

@@ -30,12 +30,18 @@ export default function HomePage() {
       <div>
         <p className="cm-eyebrow">LOCAL CO-OP · CALIFORNIA DEDICATED MAIL</p>
         <h1>A local offer.<br /><span>A place in the mailbox.</span></h1>
-        <p className="cm-lead">Put your business on a shared 6 × 11 postcard with other local businesses. Reach the neighborhoods you serve while sharing the printing and mailing costs.</p>
-        <div className="cm-actions"><a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan my mailing</a><a className="cm-text-link" href="#sample">Explore the sample</a></div>
-        <p className="cm-fine">Start a nonbinding plan. No payment. No reserved slot.</p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p>
+        <p className="cm-lead">Share a postcard with other businesses in Monterey County, starting in North Salinas, or get a quote for your own postcard on selected carrier routes anywhere in California.</p>
+        <div className="cm-actions">
+          <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
+          <a className="cm-text-link" href="/quote?service=eddm">Get a dedicated mail quote</a>
+        </div>
+        <p className="cm-fine">No payment or reservation. <a href="#sample">See the planned 9 × 12 card sample.</a></p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p>
         <div className="cm-hero-facts"><span><strong>16</strong> equal ad slots total</span><span><strong>1</strong> advertiser per industry per card</span></div>
       </div>
-      <div id="sample"><CoopCardSample /></div>
+      <div id="sample" tabIndex={-1}>
+        <p className="cm-fine">This is a mockup of the larger, planned 9 × 12 card. The current $199 North Salinas offer is a separate 6 × 11 card.</p>
+        <CoopCardSample />
+      </div>
     </section>
     <div className="cm-strip"><span>One useful offer</span><span>Your chosen neighborhoods</span><span>Your proof approval before print</span></div>
     <section className="cm-section" id="mailing-options">
@@ -52,6 +58,6 @@ export default function HomePage() {
     <section className="cm-section cm-tinted" id="how-it-works"><p className="cm-eyebrow">A SIMPLE START</p><h2>You know your business.<br />Start with the offer.</h2><div className="cm-grid">{steps.map(([number,title,body])=><article key={number}><span className="cm-step">{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
     <section className="cm-section cm-split" id="areas"><div><p className="cm-eyebrow">WHO SHOULD SEE YOUR OFFER?</p><h2>Start where your customers live.</h2><p>Initial co-op interest is for Salinas, Castroville, and nearby Monterey County neighborhoods. Exact routes are unconfirmed. Each shared card serves its selected local routes, not the whole state. Dedicated single-business EDDM can be quoted throughout California.</p><p>EDDM uses selected carrier routes rather than a list of named customers. Exact routes and current residential counts must be reviewed before a mailing is confirmed.</p><div className="cm-actions"><a className="cm-text-link" href={CAMPAIGN_PLANNER_URL}>Plan a co-op mailing</a><a className="cm-text-link" href="/quote?service=eddm">Request a dedicated EDDM quote</a></div></div><aside className="cm-panel cm-season"><p className="cm-eyebrow">SHARED MAILING · GATHERING INTEREST</p><h3>Mailing date to be confirmed.</h3><p>Bring a seasonal offer worth keeping: a useful service, a neighborhood visit, or an easy next step.</p><p>Timing depends on sufficient funding, approved artwork, vendor capacity, and the postal schedule. Arrival, response, and sales are not guaranteed.</p><p className="cm-fine">No confirmed launch or sold-slot count is represented here.</p></aside></section>
     <section className="cm-section cm-faq"><p className="cm-eyebrow">BEFORE YOU DECIDE</p><h2>Good questions. Clear answers.</h2>{questions.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
-    <section className="cm-final"><p className="cm-eyebrow">YOUR BUSINESS. YOUR NEIGHBORHOOD.</p><h2>Give your next mailing<br />a clear starting point.</h2><a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan my mailing</a><p className="cm-fine cm-final-note">Explore your options in the interactive planner. Nonbinding; no payment or reservation.</p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p></section>
+    <section className="cm-final"><p className="cm-eyebrow">YOUR BUSINESS. YOUR NEIGHBORHOOD.</p><h2>Give your next mailing<br />a clear starting point.</h2><div className="cm-actions" style={{ justifyContent: "center" }}><a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a><a className="cm-text-link" href="/quote?service=eddm">Get a dedicated mail quote</a></div><p className="cm-fine cm-final-note">No payment or reservation.</p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p></section>
   </PublicSiteShell>;
 }

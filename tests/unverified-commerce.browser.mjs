@@ -6,7 +6,7 @@ const base = process.argv[2] || 'http://127.0.0.1:3136';
 const target = new URL(base);
 assert.ok(['127.0.0.1', 'localhost'].includes(target.hostname), 'Local QA only');
 await mkdir('qa-safety', { recursive: true });
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 try {
   const context = await browser.newContext();
   const blocked = [];
@@ -39,9 +39,9 @@ try {
     const home = await page.locator('main').innerText();
     assert.match(home, /\$499/);
     assert.match(home, /\$799/);
-    const planner = page.getByRole('link', { name: 'Plan my mailing', exact: true });
+    const planner = page.getByRole('link', { name: /^(Plan my mailing|Plan a shared postcard)$/ });
     assert.ok(await planner.count() > 0);
-    for (const link of await planner.all()) assert.equal(await link.getAttribute('href'), 'https://plan.californiamailer.com/');
+    for (const link of await planner.all()) assert.equal(await link.getAttribute('href'), '/plan');
     console.log(`PASS ${width}px unverified payment, no query-based confirmation, accessibility, prices and planner links`);
     await page.close();
   }
