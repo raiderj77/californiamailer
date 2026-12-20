@@ -442,12 +442,9 @@
 @media (max-width: 1000px) { .cm-advertiser-hero { grid-template-columns: 1fr; } .cm-card-study { max-width: 650px; margin: auto; } .cm-ad-grid { gap: 7px; } .cm-sample-ad strong { font-size: .85rem; } }
 @media (max-width: 760px) { .cm-advertiser-hero { padding: 36px 24px; } .cm-card-study { padding: 12px; } .cm-ad-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .cm-sample-ad { height: 110px; } .cm-sample-ad span { font-size: .58rem; } .cm-sample-ad strong { font-size: .8rem; } .cm-sample-ad small { font-size: .6rem; } .cm-postal-band { font-size: .65rem; } }
 
-/* Planned co-op postcard: intentional print-like approved-palette sample. */
-.cm-sample-budget { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; border:1px solid #ccdbea; background:#eaf2fa; border-radius:8px; padding:10px 12px; color:#102c4b; font-size:.82rem; line-height:1.4; }
-.cm-sample-budget strong { flex-basis:100%; }
-.cm-sample-ad.cm-sample-illustrated, .cm-sample-ad.cm-sample-opening { height:auto; min-height:108px; border-radius:5px; overflow-wrap:anywhere; }
-.cm-sample-ad.cm-sample-illustrated span, .cm-sample-ad.cm-sample-opening span { font-size:.63rem; line-height:1.25; }
-.cm-sample-ad.cm-sample-illustrated strong, .cm-sample-ad.cm-sample-opening strong { font-size:.88rem; }
-.cm-sample-ad.cm-sample-illustrated small, .cm-sample-ad.cm-sample-opening small { font-size:.7rem; line-height:1.25; }
-.cm-sample-ad.cm-sample-opening { border:2px dashed #648641; background:#fffefa; color:#273c27; }
-.cm-sample-ad.cm-sample-opening strong { color:#273c27; }
+/* Homepage product artwork, not inventory or a print specification. */
+.cm-print-proof { margin:0; padding:12px; max-width:100%; color:#102c4b; background:#f7f3ea; border:1px solid #d6cbb7; border-radius:10px; box-shadow:0 18px 36px #102c4b20; }
+.cm-print-proof img { width:100%; height:auto; display:block; }
+.cm-print-proof a { display:block; }
+.cm-print-proof summary { margin:8px 0; min-height:44px; padding:10px 0; cursor:pointer; color:#234e79; font-weight:700; text-decoration:underline; }
+.cm-print-proof figcaption { margin-top:8px; font-size:.86rem; line-height:1.45; }
