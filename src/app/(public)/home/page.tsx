@@ -40,7 +40,7 @@ export default function HomePage() {
       </div>
       <div id="sample" tabIndex={-1}>
         <p className="cm-fine">This is a mockup of the larger, planned 9 × 12 card. The current $199 North Salinas offer is a separate 6 × 11 card.</p>
-        <CoopCardSample />
+        <CoopCardSample showPlanningSlots />
       </div>
     </section>
     <div className="cm-strip"><span>One useful offer</span><span>Your chosen neighborhoods</span><span>Your proof approval before print</span></div>
