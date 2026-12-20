@@ -41,17 +41,20 @@ export default function HomePage() {
       <div id="sample" tabIndex={-1}>
         <p className="cm-fine">This is a mockup of the larger, planned 9 × 12 card. The current $199 North Salinas offer is a separate 6 × 11 card.</p>
         <figure className="cm-print-proof">
-          <a href="/images/co-op-postcard-front.webp">
-            <Image src="/images/co-op-postcard-front.webp" width={1200} height={900} sizes="(max-width: 760px) 90vw, 620px" alt="Enlarge the front of the planned co-op postcard. Six fictional ads surround two example openings." />
+          <a href="/images/co-op-postcard-hero.webp">
+            <Image src="/images/co-op-postcard-hero.webp" width={1260} height={840} sizes="(max-width: 760px) 90vw, 620px" alt="Photo-style mockup of two cream postcard proofs on a tabletop, with colorful fictional ads and sample openings." />
           </a>
           <details>
-            <summary>See the other side of the card</summary>
+            <summary>See the front and back up close</summary>
+            <a href="/images/co-op-postcard-front.webp">
+              <Image src="/images/co-op-postcard-front.webp" width={1200} height={900} sizes="(max-width: 760px) 90vw, 620px" alt="Enlarge the front of the planned co-op postcard. Six fictional ads surround two example openings." />
+            </a>
             <a href="/images/co-op-postcard-back.webp">
               <Image src="/images/co-op-postcard-back.webp" width={1200} height={900} sizes="(max-width: 760px) 90vw, 620px" alt="Enlarge the back, with six fictional ads, two example openings, and a placeholder mailing area." />
             </a>
           </details>
           <figcaption>
-            <strong>Planned 9 × 12 co-op card.</strong> Example ads and openings, not bookings or live availability. Planning prices per advertiser: $499 for about 5,000 homes or $799 for about 10,000 homes. Final details and postal layout must be confirmed. No payment or reservation.
+            <strong>Planned 9 × 12 co-op card.</strong> Photo-style mockup. Example ads and openings, not bookings or live availability. Planning prices per advertiser: $499 for about 5,000 homes or $799 for about 10,000 homes. Final details and postal layout must be confirmed. No payment or reservation.
           </figcaption>
         </figure>
       </div>
