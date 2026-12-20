@@ -42,7 +42,7 @@ export default function HomePage() {
         <p className="cm-fine">This is a mockup of the larger, planned 9 × 12 card. The current $199 North Salinas offer is a separate 6 × 11 card.</p>
         <figure className="cm-print-proof">
           <a href="/images/co-op-postcard-hero.webp">
-            <Image src="/images/co-op-postcard-hero.webp" width={1260} height={840} sizes="(max-width: 760px) 90vw, 620px" alt="Photo-style mockup of two cream postcard proofs on a tabletop, with colorful fictional ads and sample openings." />
+            <Image src="/images/co-op-postcard-hero.webp" width={1260} height={945} sizes="(max-width: 760px) 90vw, 620px" alt="Photo-style mockup of two cream postcard proofs on a tabletop, with miniature fictional local ads and two sample openings." />
           </a>
           <details>
             <summary>See the front and back up close</summary>
