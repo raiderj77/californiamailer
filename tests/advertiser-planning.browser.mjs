@@ -13,6 +13,9 @@ try {
     const blocked = [];
     await page.route('**/*', route => {
       const request = route.request();
+      // The site's own Umami analytics script (hardcoded in the root layout)
+      // is expected background traffic, not a page action; still abort it.
+      if (new URL(request.url()).hostname === 'yfd-umami.vercel.app') return route.abort();
       if (new URL(request.url()).origin !== new URL(base).origin || request.method() !== 'GET' || new URL(request.url()).pathname.startsWith('/api/')) {
         blocked.push(request.method() + ' ' + request.url());
         return route.abort();
@@ -72,7 +75,7 @@ try {
       console.log(`PASS ${width}px ${route}`);
     }
     await page.goto(base + '/plan', { waitUntil: 'networkidle' });
-    assert.equal(await page.getByRole('heading', { name: 'Plan a shared postcard.' }).count(), 1);
+    assert.equal(await page.getByRole('heading', { name: 'Plan a Monterey County shared postcard.' }).count(), 1);
     await page.locator('main').getByRole('link', { name: 'Get a dedicated mail quote' }).click();
     await page.waitForURL('**/quote?service=eddm');
     await page.waitForFunction(() => document.querySelector('#quote-service')?.value === 'eddm');

@@ -8,12 +8,14 @@ const empty = {
   business: "",
   email: "",
   phone: "",
-  city: "North Salinas",
+  city: "",
   message: "",
 };
 
 export default function PlanPage() {
   const [form, setForm] = useState(empty);
+  const area = form.city.trim();
+  const isNorthSalinas = /north\s+salinas/i.test(area);
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -56,10 +58,13 @@ export default function PlanPage() {
     <PublicSiteShell>
       <section className="cm-section">
         <p className="cm-eyebrow">SHARED POSTCARD PLANNER</p>
-        <h1>Plan a shared postcard.</h1>
+        <h1>Plan a Monterey County shared postcard.</h1>
         <p className="cm-lead">
-          Register interest in a local co-op mailing, starting with the current
-          North Salinas card. No payment or reserved slot.
+          Register interest in a shared co-op mailing anywhere in Monterey
+          County. The first card forming is the North Salinas card, $199 per
+          advertiser. For every other city, ZIP, or neighborhood, this records
+          interest only: no route, date, price, or reservation is promised
+          until we confirm in writing. No payment or reserved slot.
         </p>
         <p>
           Want a postcard just for your business?{" "}
@@ -107,6 +112,14 @@ export default function PlanPage() {
             </p>
           </article>
         </div>
+        <p className="cm-fine">
+          Somewhere else in Monterey County? Planning is open countywide.
+          Enter your city, ZIP, or neighborhood in the brief below. Outside
+          North Salinas, that records interest only: the $199 price belongs to
+          the North Salinas card alone, and no route, date, price, or
+          reservation is promised for any other area until we confirm in
+          writing.
+        </p>
       </section>
 
       <section className="cm-section cm-split cm-quote">
@@ -114,9 +127,10 @@ export default function PlanPage() {
           <p className="cm-eyebrow">STEP 1 · THE SHORT VERSION</p>
           <h2>Send your interest brief.</h2>
           <p>
-            Six short fields is enough to start. We reply using the contact
-            details you provide. Sending this brief does not reserve a slot,
-            create a contract, or collect payment.
+            Six short fields is enough to start. Tell us the city, ZIP, or
+            neighborhood you want to reach, anywhere in Monterey County. We
+            reply using the contact details you provide. Sending this brief
+            does not reserve a slot, create a contract, or collect payment.
           </p>
           <p className="cm-fine">
             Optional detail, like exact routes, artwork, and timing, can be
@@ -131,6 +145,14 @@ export default function PlanPage() {
                 order or delivery confirmation. We will use the contact
                 details you provided to respond.
               </p>
+              {area && !isNorthSalinas ? (
+                <p>
+                  You registered interest for {area}. That area has no card,
+                  route, date, or price yet: interest only, and anything
+                  further would be confirmed in writing before it counts as a
+                  plan.
+                </p>
+              ) : null}
               <p>
                 Want to add more detail now?{" "}
                 <Link className="cm-text-link" href="/quote">
@@ -191,15 +213,23 @@ export default function PlanPage() {
                 />
               </div>
               <div>
-                <label htmlFor="plan-city">City or neighborhood</label>
+                <label htmlFor="plan-city">City, ZIP, or neighborhood</label>
                 <input
                   id="plan-city"
                   name="city"
                   required
                   maxLength={80}
+                  placeholder="Example: Marina, 93933, or Prunedale"
                   value={form.city}
                   onChange={(e) => field("city", e.target.value)}
                 />
+                {area ? (
+                  <p className="cm-fine" data-area-note>
+                    {isNorthSalinas
+                      ? "North Salinas is the current card forming: $199 per advertiser for one slot on the 6 × 11 card, about 2,443 homes. One advertiser per industry per card."
+                      : `For ${area}, and every other area outside North Salinas, this records interest only. No route, date, price, or reservation is promised; anything further would be confirmed in writing.`}
+                  </p>
+                ) : null}
               </div>
               <div>
                 <label htmlFor="plan-message">
@@ -209,7 +239,7 @@ export default function PlanPage() {
                   id="plan-message"
                   name="message"
                   maxLength={300}
-                  placeholder="Example: $20 off a first cleaning for North Salinas homes"
+                  placeholder="Example: $20 off a first cleaning for homes in your area"
                   value={form.message}
                   onChange={(e) => field("message", e.target.value)}
                 />

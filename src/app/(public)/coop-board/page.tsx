@@ -19,6 +19,12 @@ export default function Coop() {
         <p>Planning is nonbinding and does not reserve a slot. The pilot does not collect payment, take deposits, or create a contract. Final routes, scope, and total cost must be confirmed in writing.</p>
         <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan my mailing</a>
       </section>
+      <section className="cm-section">
+        <p className="cm-eyebrow">SHARED POSTCARD PLANNING · ALL OF MONTEREY COUNTY</p>
+        <h2>Somewhere else in Monterey County?</h2>
+        <p>Shared-card planning is open countywide. Enter your city, ZIP, or neighborhood in the planner and we will record your interest. North Salinas is the only card forming today, and its $199 price belongs to that card alone. For every other area, no route, date, price, or reservation is promised until we confirm in writing.</p>
+        <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a Monterey County shared postcard</a>
+      </section>
       <section className="cm-section cm-split">
         <div>
           <p className="cm-eyebrow">LARGER SHARED MAILINGS · PLANNED ONLY</p>

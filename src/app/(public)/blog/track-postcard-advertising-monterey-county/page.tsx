@@ -54,7 +54,7 @@ export default function MontereyCountyPostcardTracking() {
         <p>
           <Link className="cm-button" href="/quote?service=eddm">Request a quote for your Monterey County routes</Link>
         </p>
-        <p>Want to explore the current North Salinas shared card instead? <Link href="/plan">Start a shared-card plan</Link>. It does not reserve a spot or take payment.</p>
+        <p>Planning a shared card anywhere in Monterey County? <Link href="/plan">Start a shared-card plan</Link>. North Salinas is the first card forming, at $199 per advertiser; every other area is interest only, with no route, date, price, or reservation promised until confirmed in writing. Starting a plan does not reserve a spot or take payment.</p>
         <p>For delivery outside the current shared-card area, request a dedicated mailing quote. Tell us where you want the card to go and what you want readers to do. Routes, sizes, pricing, and mailing dates vary. A quote request is not an order or a reservation.</p>
         <p><Link href="/blog">Back to the advertiser guides</Link></p>
       </article>
