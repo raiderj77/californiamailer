@@ -14,16 +14,16 @@ export default function CookiesPage() {
       <article className="mx-auto max-w-3xl rounded-2xl bg-white p-8 shadow-sm sm:p-12">
         <Link href="/" className="text-sm font-medium text-blue-700">← CaliforniaMailer</Link>
         <h1 className="mt-6 text-4xl font-bold text-gray-950">Cookie Policy</h1>
-        <p className="mt-2 text-sm text-gray-500">Last updated December 1, 2026</p>
+        <p className="mt-2 text-sm text-gray-500">Last updated December 20, 2026</p>
 
         <div className="mt-10 space-y-8 leading-7 text-gray-700">
           <section>
             <h2 className="text-xl font-bold text-gray-950">The short version</h2>
             <p className="mt-2">
-              The public CaliforniaMailer site does not intentionally load optional advertising or
-              analytics cookies. Google Analytics is currently disabled. If optional tracking is
-              ever enabled, an appropriate notice and consent control will be added first where
-              required, and this page will be updated.
+              This site does not load web analytics, and the public CaliforniaMailer site does not
+              set analytics or advertising cookies. If optional tracking is ever enabled, an
+              appropriate notice and consent control will be added first where required, and this
+              page will be updated.
             </p>
           </section>
           <section>
@@ -31,16 +31,16 @@ export default function CookiesPage() {
             <p className="mt-2">
               Our hosting provider processes technical request information to deliver and secure
               the site, which can involve essential cookies or similar storage. If you sign in to
-              an account area, our authentication provider (Firebase) uses cookies that are
-              required to keep you signed in and to protect the account. These are not optional;
+              an account area, our authentication provider (Firebase) uses cookies or similar
+              storage that is required to keep you signed in and to protect the account. These are not optional;
               the account area cannot work without them.
             </p>
           </section>
           <section>
-            <h2 className="text-xl font-bold text-gray-950">No sale of cookie data</h2>
+            <h2 className="text-xl font-bold text-gray-950">Quote requests</h2>
             <p className="mt-2">
-              CaliforniaMailer does not sell information collected through cookies, and quote
-              requests sent through the site are handled as described in the{' '}
+              Quote requests sent through the site are not handled through cookies; they are
+              handled as described in the{' '}
               <Link href="/privacy" className="font-medium text-blue-700">Privacy Policy</Link>.
             </p>
           </section>
