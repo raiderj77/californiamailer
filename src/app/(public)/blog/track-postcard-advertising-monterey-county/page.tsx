@@ -28,6 +28,10 @@ export default function MontereyCountyPostcardTracking() {
         <p>“See everything we offer” makes the reader figure out why to respond. Start with one service or special that makes sense for someone who lives nearby. A barber might invite new customers to book a first haircut. An auto shop might ask drivers to call about a service it can actually fit into its schedule. Those are examples, not offers currently running.</p>
         <p>Choose the area where the offer makes sense before you choose the card. A Seaside storefront might want nearby households that can easily stop in. A service business covering Marina and Monterey might plan separate route groups so it can tell which area responds. These are planning examples, not routes currently available.</p>
         <p>Give people one action in large type. If you use a QR code, print a short web address or phone number next to it. Someone should still be able to act if they don&apos;t want to scan.</p>
+        <figure className="cm-print-proof my-6">
+          <Image src="/images/co-op-postcard-hero.webp" width={1260} height={945} sizes="(max-width: 760px) 90vw, 720px" alt="California Mailer Monterey County co-op postcard mockup with fictional local ads and two example openings." />
+          <figcaption>This planned 9 × 12 mockup illustrates how a shared card gives each business its own space. Its ads and openings are fictional. The current $199 North Salinas offer is a separate 6 × 11 postcard.</figcaption>
+        </figure>
         <h2>Put the same short code on the card and at the front desk</h2>
         <p>Use a campaign code you don&apos;t print on anything else, such as <strong>MAILCARD</strong>. Tell whoever answers the phone or handles checkout what it means. Have them ask, “How did you hear about us?” before prompting for the code. Keep a simple record of the date, source, inquiry type, and booking or sale outcome. You don&apos;t need a customer&apos;s name in the campaign tally.</p>
         <p>If you use a QR code, point it to a page that makes the same offer as the card. Test it from the actual proof on two phones. A scan or a page visit is not a booking. Keep inquiries, bookings, and completed purchases on separate lines so you can see where people dropped off.</p>
@@ -50,6 +54,7 @@ export default function MontereyCountyPostcardTracking() {
         <p>
           <Link className="cm-button" href="/quote?service=eddm">Request a quote for your Monterey County routes</Link>
         </p>
+        <p>Want to explore the current North Salinas shared card instead? <Link href="/plan">Start a shared-card plan</Link>. It does not reserve a spot or take payment.</p>
         <p>For delivery outside the current shared-card area, request a dedicated mailing quote. Tell us where you want the card to go and what you want readers to do. Routes, sizes, pricing, and mailing dates vary. A quote request is not an order or a reservation.</p>
         <p><Link href="/blog">Back to the advertiser guides</Link></p>
       </article>
