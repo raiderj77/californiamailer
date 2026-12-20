@@ -1,5 +1,5 @@
 import PublicSiteShell from "@/components/PublicSiteShell";
-import CoopCardSample from "@/components/CoopCardSample";
+import Image from "next/image";
 import { CAMPAIGN_PLANNER_URL } from "@/lib/campaignPlanner";
 
 export const metadata = {
@@ -27,21 +27,27 @@ const questions = [
 export default function HomePage() {
   return <PublicSiteShell>
     <section className="cm-hero cm-advertiser-hero">
-      <div>
-        <p className="cm-eyebrow">LOCAL CO-OP · CALIFORNIA DEDICATED MAIL</p>
-        <h1>Your own postcard or a shared local mailing.</h1>
-        <p className="cm-lead">Share a postcard with other businesses in Monterey County, starting in North Salinas, or get a quote for your own postcard on selected carrier routes anywhere in California.</p>
-        <div className="cm-actions">
-          <a className="cm-button" href="/quote?service=eddm">Get a dedicated mail quote</a>
-          <a className="cm-text-link" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
-        </div>
-        <p className="cm-fine">North Salinas shared card: $199 per advertiser. No payment or reservation. <a href="#sample">See the planned 9 × 12 card sample.</a></p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p>
-        <div className="cm-hero-facts"><span><strong>16</strong> equal ad slots total</span><span><strong>1</strong> advertiser per industry per card</span></div>
+      <p className="cm-eyebrow">LOCAL CO-OP · CALIFORNIA DEDICATED MAIL</p>
+      <h1 className="cm-hero-title">Your own postcard or a shared local mailing.</h1>
+      <div className="cm-actions">
+        <a className="cm-button" href="/quote?service=eddm">Get a dedicated mail quote</a>
+        <a className="cm-text-link" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
       </div>
-      <div id="sample" tabIndex={-1}>
-        <p className="cm-fine">This is a mockup of the larger, planned 9 × 12 card. The current $199 North Salinas offer is a separate 6 × 11 card.</p>
-        <CoopCardSample />
+      <div id="sample" className="cm-hero-sample" tabIndex={-1}>
+        <p className="cm-fine cm-sample-note">This is a mockup of the larger, planned 9 × 12 card. The current $199 North Salinas offer is a separate 6 × 11 card.</p>
+        <figure className="cm-print-proof">
+          <p className="cm-sample-label">Planned 9 × 12 sample</p>
+          <a href="/images/co-op-postcard-hero.webp">
+            <Image src="/images/co-op-postcard-hero.webp" width={1260} height={945} sizes="(max-width: 760px) 280px, 620px" alt="California Mailer Monterey County postcard mockup with fictional local ads and two sample openings." />
+          </a>
+          <figcaption>
+            <strong>Planned 9 × 12 co-op card.</strong> Monterey County photo-style mockup with fictional examples from Pacific Grove, Seaside, Marina, Salinas, Castroville, and Monterey. Example openings are not bookings or live availability. Planning prices per advertiser: $499 for about 5,000 homes or $799 for about 10,000 homes. Final details and postal layout must be confirmed. No payment or reservation.
+          </figcaption>
+        </figure>
       </div>
+      <p className="cm-lead">Share a postcard with other businesses in Monterey County, starting in North Salinas, or get a quote for your own postcard on selected carrier routes anywhere in California.</p>
+      <p className="cm-fine">North Salinas shared card: $199 per advertiser. No payment or reservation. <a href="#sample">See the planned 9 × 12 card sample.</a></p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p>
+      <div className="cm-hero-facts"><span><strong>16</strong> equal ad slots total</span><span><strong>1</strong> advertiser per industry per card</span></div>
     </section>
     <div className="cm-strip"><span>One useful offer</span><span>Your chosen neighborhoods</span><span>Your proof approval before print</span></div>
     <section className="cm-section" id="mailing-options">

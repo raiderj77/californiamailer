@@ -441,3 +441,36 @@
 .cm-site .cm-final-note { margin: 20px auto 0; max-width: 500px; }
 @media (max-width: 1000px) { .cm-advertiser-hero { grid-template-columns: 1fr; } .cm-card-study { max-width: 650px; margin: auto; } .cm-ad-grid { gap: 7px; } .cm-sample-ad strong { font-size: .85rem; } }
 @media (max-width: 760px) { .cm-advertiser-hero { padding: 36px 24px; } .cm-card-study { padding: 12px; } .cm-ad-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .cm-sample-ad { height: 110px; } .cm-sample-ad span { font-size: .58rem; } .cm-sample-ad strong { font-size: .8rem; } .cm-sample-ad small { font-size: .6rem; } .cm-postal-band { font-size: .65rem; } }
+
+/* Homepage product artwork, not inventory or a print specification. */
+.cm-print-proof { margin:0; padding:12px; max-width:100%; color:#102c4b; background:#f7f3ea; border:1px solid #d6cbb7; border-radius:10px; box-shadow:0 18px 36px #102c4b20; }
+.cm-print-proof img { width:100%; height:auto; display:block; }
+.cm-print-proof a { display:block; }
+.cm-print-proof summary { margin:8px 0; min-height:44px; padding:10px 0; cursor:pointer; color:#234e79; font-weight:700; text-decoration:underline; }
+.cm-print-proof figcaption { margin-top:8px; font-size:.86rem; line-height:1.45; }
+
+/* PR #36 hero order: the hero elements are direct grid children so phones get
+   headline, both offers, then a compact sample card in the first screen, with
+   the lead and fine print after it. Desktop places the same elements back into
+   the left column beside the sample. Vertical spacing stays on the elements'
+   own margins, as before, so row-gap is 0 on desktop. */
+.cm-advertiser-hero { row-gap: 0; }
+.cm-advertiser-hero > .cm-eyebrow { margin-bottom: 0; }
+.cm-advertiser-hero > .cm-lead { margin-bottom: 0; }
+.cm-sample-label { margin: 0 0 10px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+@media (min-width: 1001px) {
+  .cm-advertiser-hero > .cm-eyebrow { grid-column: 1; grid-row: 1; }
+  .cm-advertiser-hero > .cm-hero-title { grid-column: 1; grid-row: 2; }
+  .cm-advertiser-hero > .cm-lead { grid-column: 1; grid-row: 3; }
+  .cm-advertiser-hero > .cm-actions { grid-column: 1; grid-row: 4; }
+  .cm-advertiser-hero > .cm-fine { grid-column: 1; }
+  .cm-advertiser-hero > .cm-hero-facts { grid-column: 1; }
+  .cm-advertiser-hero > .cm-hero-sample { grid-column: 2; grid-row: 1 / span 7; align-self: center; }
+}
+@media (max-width: 1000px) {
+  .cm-advertiser-hero { row-gap: 0; }
+  .cm-advertiser-hero > .cm-lead { margin-top: 24px; margin-bottom: 20px; }
+  .cm-hero-sample { display: flex; flex-direction: column; }
+  .cm-hero-sample .cm-print-proof { order: 1; max-width: 280px; width: 100%; margin: 0 auto; }
+  .cm-hero-sample .cm-sample-note { order: 2; margin-top: 14px; margin-bottom: 0; }
+}
