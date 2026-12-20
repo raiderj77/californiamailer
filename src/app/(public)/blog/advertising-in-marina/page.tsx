@@ -198,7 +198,7 @@ export default function AdvertisingInMarina() {
           any purchase.
         </p>
         <p>
-          <Link className="cm-button" href="/quote">
+          <Link className="cm-button" href="/quote?service=eddm">
             Get a written quote for a dedicated Marina EDDM plan
           </Link>
         </p>

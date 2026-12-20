@@ -40,7 +40,7 @@ export default function EddmVsCommunityCard() {
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            See the open spots on the current North Salinas card
+            See the planned North Salinas card
           </Link>
         </p>
       </section>
@@ -213,9 +213,9 @@ export default function EddmVsCommunityCard() {
         </p>
         <h3>Can my competitor be on the same Community Card?</h3>
         <p>
-          No. Each card allows one advertiser per industry, so the first
-          business in a category holds that slot for the card. If your slot
-          is taken, the next card is the option.
+          No. Each card allows one advertiser per industry, as a planning
+          rule for a card confirmed in writing. Expressing interest does
+          not reserve an industry place.
         </p>
         <h3>What about the bigger 9x12 card I saw priced at $499 to $799?</h3>
         <p>
@@ -226,7 +226,7 @@ export default function EddmVsCommunityCard() {
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            Check whether your industry slot is still open
+            Express interest in the North Salinas card
           </Link>
         </p>
       </section>

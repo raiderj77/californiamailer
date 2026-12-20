@@ -198,7 +198,7 @@ export default function AdvertisingInMonterey() {
           any purchase.
         </p>
         <p>
-          <Link className="cm-button" href="/quote">
+          <Link className="cm-button" href="/quote?service=eddm">
             Get a written quote for a dedicated Monterey EDDM plan
           </Link>
         </p>
