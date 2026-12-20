@@ -2,10 +2,18 @@ import Link from "next/link";
 import PublicSiteShell from "@/components/PublicSiteShell";
 
 export const metadata = {
-  title: "Advertising in Seaside: Reach Nearby North Salinas Homes | CaliforniaMailer",
+  title: "Advertising in Seaside: Express Interest in Shared Postcard Planning | CaliforniaMailer",
   description:
-    "Advertising in Seaside, explained honestly for Seaside businesses: the current Community Card mails to about 2,443 North Salinas homes, not Seaside homes, for $199 per advertiser, and a dedicated EDDM plan is the route for mail delivered in Seaside itself.",
+    "Advertising in Seaside, explained honestly for Seaside businesses: shared postcard planning is open countywide for interest only, with no Seaside card, route, date, price, or reservation promised before written confirmation. The $199 price belongs to the first North Salinas card alone, and a dedicated solo EDDM quote for mail delivered in Seaside itself is separate.",
   alternates: { canonical: "/blog/advertising-in-seaside" },
+  openGraph: {
+    title: "Advertising in Seaside: Express Interest in Shared Postcard Planning",
+    description:
+      "Seaside businesses can express interest in countywide shared postcard planning. Interest only: no Seaside card, route, date, price, or reservation is promised before written confirmation. The $199 price belongs to the first North Salinas card alone, and dedicated solo EDDM in Seaside is quoted separately.",
+    type: "article",
+    url: "/blog/advertising-in-seaside",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CaliforniaMailer" }],
+  },
 };
 
 // Checklist: 1 keyword congruent (slug, title, H1 all "Advertising in Seaside"),
@@ -25,22 +33,26 @@ export default function AdvertisingInSeaside() {
         <h1>Advertising in Seaside: How Seaside Businesses Reach Nearby Shoppers</h1>
         <p>
           By Jason Ramirez, CaliforniaMailer. Published December 1, 2026.
-          Updated December 1, 2026.
+          Updated December 20, 2026.
         </p>
         <p className="cm-lead">
-          Fast answer, stated plainly: the current Community Card does not
-          mail to Seaside homes. It mails to about 2,443 homes in North
-          Salinas, the Phase 1 audience a short drive from Seaside, for $199
-          per advertiser on a shared 16-slot 6x11 postcard, with one
-          advertiser per industry. For a Seaside business whose customers
-          also shop, eat, and hire services in Salinas, that is a low cost
-          way into those nearby mailboxes. If you need mail delivered to
-          Seaside homes themselves, the honest route is a dedicated EDDM
-          plan quoted on Seaside routes, not this card.
+          Fast answer, stated plainly: there is no shared Community Card
+          for Seaside today, and no Seaside slot to book or reserve. Shared
+          postcard planning is open countywide for interest only: a Seaside
+          business can express interest in that planning, and nothing is
+          promised for Seaside, no route, date, price, or reservation,
+          before written confirmation. The first card forming is the North
+          Salinas card, about 2,443 homes a short drive from Seaside, at
+          $199 per advertiser for one slot on a shared 16-slot 6x11
+          postcard, with one advertiser per industry. That $199 belongs to
+          the first North Salinas card alone; it is not a Seaside price.
+          If you need mail delivered to Seaside homes themselves, the
+          honest route is a dedicated solo EDDM plan quoted separately on
+          Seaside routes, not a shared card.
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            See the open spots on the current North Salinas card
+            Express interest in countywide shared postcard planning
           </Link>
         </p>
       </section>
@@ -49,22 +61,25 @@ export default function AdvertisingInSeaside() {
         <h2>What advertising in Seaside means here</h2>
         <p>
           Advertising in Seaside, in this article, means the options a
-          Seaside business actually has today: taking a slot on the Phase 1
-          Community Card that reaches North Salinas homes nearby, or
-          planning a dedicated EDDM mailing on Seaside carrier routes. It
-          is route-based mail, not a named mailing list. Every home on the
-          selected routes gets the mail, whether the household has bought
-          from you before or has never heard of your business.
+          Seaside business actually has today: expressing interest in
+          countywide shared postcard planning (the first card forming is
+          the North Salinas card nearby; there is no Seaside shared card
+          today), or planning a dedicated solo EDDM mailing on Seaside
+          carrier routes. It is route-based mail, not a named mailing
+          list. Every home on the selected routes gets the mail, whether
+          the household has bought from you before or has never heard of
+          your business.
         </p>
         <p>
-          It is not a claim that the Community Card is delivered in
-          Seaside. It is not. Your ad on the current card is one of 16
-          equal slots on one 6x11 card, eight on the front and eight on
-          the back, shared with fifteen other local businesses, and that
-          card goes to about 2,443 North Salinas homes. What you give up
-          in card space and in geography control you get back in cost: the
-          print and postage of one big card are split sixteen ways instead
-          of landing on one business.
+          It is not a claim that a shared card is delivered in Seaside.
+          It is not, and expressing interest does not create one. On the
+          first North Salinas card, an ad is one of 16 equal slots on one
+          6x11 card, eight on the front and eight on the back, shared with
+          fifteen other local businesses, and that card goes to about
+          2,443 North Salinas homes. What you give up in card space and in
+          geography control you get back in cost on that card: the print
+          and postage of one big card are split sixteen ways instead of
+          landing on one business.
         </p>
       </section>
 
@@ -72,10 +87,13 @@ export default function AdvertisingInSeaside() {
         <h2>How the numbers in this article were checked</h2>
         <ul>
           <li>
-            <strong>Household count and price:</strong> the current
-            Community Card offer, about 2,443 North Salinas homes at $199
-            per advertiser for one equal slot on the 16-slot 6x11 card,
-            read on the CaliforniaMailer homepage on December 1, 2026.
+            <strong>Household count and price:</strong> the first North
+            Salinas Community Card offer, about 2,443 North Salinas homes
+            at $199 per advertiser for one equal slot on the 16-slot 6x11
+            card, read on the CaliforniaMailer homepage on December 1,
+            2026. That $199 is the price of that North Salinas card alone,
+            not a Seaside price; no price has been set or promised for a
+            Seaside shared card.
           </li>
           <li>
             <strong>Seaside hub:</strong> the Seaside area page on this site
@@ -95,9 +113,10 @@ export default function AdvertisingInSeaside() {
             work are extra on a solo mailing.
           </li>
           <li>
-            <strong>Cost per home on the card:</strong> $199 divided by
-            about 2,443 homes is roughly 8 cents per home reached, for the
-            slot, the shared print run, and the mailing together.
+            <strong>Cost per home on the first North Salinas card:</strong>{" "}
+            $199 divided by about 2,443 homes is roughly 8 cents per home
+            reached, for the slot, the shared print run, and the mailing
+            together. This math describes the North Salinas card only.
           </li>
         </ul>
         <h2>Reaching customers from Seaside, option by option</h2>
@@ -105,24 +124,24 @@ export default function AdvertisingInSeaside() {
           <thead>
             <tr>
               <th>Question</th>
-              <th>Community Card slot</th>
+              <th>Shared card interest (first card: North Salinas)</th>
               <th>Dedicated or solo EDDM mailing</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Where the mail is delivered</td>
-              <td>About 2,443 homes in North Salinas, not Seaside</td>
+              <td>About 2,443 homes in North Salinas, not Seaside; no Seaside shared card exists today</td>
               <td>Routes you pick, including Seaside routes, quoted on the actual route count</td>
             </tr>
             <tr>
               <td>Cost</td>
-              <td>$199 per advertiser, all-in for the slot</td>
+              <td>$199 per advertiser, for the first North Salinas card only; no price is set or promised for a Seaside shared card, interest only until confirmed in writing</td>
               <td>Custom quote; postage alone for 2,443 pieces at $0.26 per piece Retail is $635.18, plus printing and design</td>
             </tr>
             <tr>
               <td>Who is on the card</td>
-              <td>16 businesses, one equal slot each, one advertiser per industry</td>
+              <td>On the North Salinas card: 16 businesses, one equal slot each, one advertiser per industry</td>
               <td>Your business only, the whole card is yours</td>
             </tr>
             <tr>
@@ -132,19 +151,21 @@ export default function AdvertisingInSeaside() {
             </tr>
             <tr>
               <td>What you handle</td>
-              <td>Your ad copy and offer; design help, print, and mailing are handled for the card</td>
+              <td>For the North Salinas card: your ad copy and offer; design help, print, and mailing are handled for the card</td>
               <td>Design, print, route selection, bundling, and post office drop-off, unless quoted as a handled plan</td>
             </tr>
           </tbody>
         </table>
         <p>
-          Best for the Community Card: a Seaside business that draws
-          customers from North Salinas as well, such as a restaurant, a
-          home service, a shop, or a practice whose trade area reaches
-          into Salinas, and that wants nearby mail reach without running
-          a print job. Not for: a business that needs its offer delivered
-          to Seaside homes specifically, because this card does not go
-          there.
+          Best for expressing shared-card interest: a Seaside business
+          that draws customers from North Salinas as well, such as a
+          restaurant, a home service, a shop, or a practice near the
+          Salinas border of its trade area, and that wants to register
+          interest in the North Salinas card forming or in countywide
+          shared planning, knowing interest is not a booking and nothing
+          for Seaside is promised before written confirmation. Not for: a
+          business that needs its offer delivered to Seaside homes
+          specifically, because no shared card goes there today.
         </p>
         <p>
           Best for dedicated EDDM: a Seaside business that needs Seaside
@@ -155,41 +176,50 @@ export default function AdvertisingInSeaside() {
       </section>
 
       <section className="cm-section cm-tinted">
-        <h2>But the card does not mail to Seaside, so why would a Seaside business take a slot?</h2>
+        <h2>But there is no Seaside card, so why would a Seaside business express interest?</h2>
         <p>
-          That is the right objection, and it decides whether this card
-          fits you. Seaside and Salinas sit in the same Monterey County
-          trade area, and many Seaside businesses already serve North
-          Salinas customers who drive over for food, services, and
-          shopping. If that is your business, a $199 slot puts your offer
-          in front of about 2,443 of those households with the print and
-          mailing handled. If your customers are almost entirely inside
-          Seaside, this card is the wrong geography today, and a dedicated
-          EDDM plan quoted on your own Seaside routes is the honest
-          alternative. The bigger 9x12 card priced at $499 to $799 per
-          advertiser is a planned mailing of roughly 5,000 to 10,000
-          homes; those figures are indicative planning prices, not
-          checkout prices, and final routes, counts, and total cost are
-          confirmed in writing before any purchase.
+          That is the right objection, and it decides whether expressing
+          interest fits you. Seaside and Salinas sit in the same Monterey
+          County trade area, and many Seaside businesses already serve
+          North Salinas customers who drive over for food, services, and
+          shopping. If that is your business, expressing interest in the
+          first North Salinas card is how you raise your hand for a card
+          that reaches about 2,443 of those households at $199 per
+          advertiser, the price for that North Salinas card alone, with
+          the print and mailing handled if a place on it is confirmed in
+          writing. Interest alone reserves nothing. If your customers are
+          almost entirely inside Seaside, a shared card is the wrong
+          geography today, and a dedicated solo EDDM plan quoted
+          separately on your own Seaside routes is the honest alternative.
+          The bigger 9x12 card priced at $499 to $799 per advertiser is a
+          planned mailing of roughly 5,000 to 10,000 homes; those figures
+          are indicative planning prices, not checkout prices, and final
+          routes, counts, and total cost are confirmed in writing before
+          any purchase.
         </p>
         <p>
           <Link className="cm-button" href="/quote">
-            Get a written quote for a Community Card slot or a Seaside EDDM plan
+            Get a written quote for a dedicated Seaside EDDM plan
           </Link>
         </p>
         <h2>How to choose</h2>
         <ul>
           <li>
-            <strong>Take a Community Card slot</strong> if your Seaside
-            business also draws customers from North Salinas, your industry
-            slot is still open, and you want to reach about 2,443 nearby
-            homes for $199 with the print and mailing handled.
+            <strong>Express interest in shared postcard planning</strong>{" "}
+            if your Seaside business also draws customers from North
+            Salinas and you want to be considered for the first North
+            Salinas card, about 2,443 nearby homes at $199 per advertiser
+            for that card alone, or to register Seaside interest in
+            countywide planning. Expressing interest is not a booking: no
+            slot, route, date, or price is promised for Seaside before
+            written confirmation.
           </li>
           <li>
-            <strong>Ask about dedicated EDDM instead</strong> if you need
-            mail delivered to Seaside homes, the whole card to yourself, or
-            your own mailing dates, and you can carry a custom quote built
-            on actual Seaside route counts.
+            <strong>Ask about a dedicated solo EDDM mailing instead</strong>{" "}
+            if you need mail delivered to Seaside homes, the whole card to
+            yourself, or your own mailing dates, and you can carry a
+            custom quote built on actual Seaside route counts. That quote
+            is separate from shared postcard interest.
           </li>
           <li>
             <strong>Wait</strong> if you cannot honor the offer you would
@@ -224,34 +254,40 @@ export default function AdvertisingInSeaside() {
         <h2>Frequently asked questions</h2>
         <h3>Does the Community Card mail to homes in Seaside?</h3>
         <p>
-          No. The current Community Card mails to about 2,443 homes in
-          North Salinas only. Seaside businesses take a slot to reach that
-          nearby audience, and mail delivered in Seaside itself needs a
-          dedicated EDDM plan.
+          No. No shared card mails to Seaside homes today. The first card
+          forming mails to about 2,443 homes in North Salinas only.
+          Seaside businesses can express interest in that North Salinas
+          card, or in countywide shared planning for Seaside; either way it
+          is interest only, not a booking or a reservation, and mail
+          delivered in Seaside itself needs a dedicated solo EDDM plan,
+          quoted separately.
         </p>
         <h3>How much does it cost a Seaside business to advertise on the card?</h3>
         <p>
-          One slot on the current card is $199 per advertiser, all-in for
-          the slot, basic design help, printing, and mailing. Mailing the
-          same North Salinas homes yourself with EDDM Retail costs $635.18
-          in postage alone, before printing.
+          The $199 price belongs to the first North Salinas card alone:
+          $199 per advertiser for one slot on that card, all-in for the
+          slot, basic design help, printing, and mailing. It is not a
+          Seaside price, and no price has been set or promised for a Seaside
+          shared card. Mailing the same North Salinas homes yourself with
+          EDDM Retail costs $635.18 in postage alone, before printing.
         </p>
         <h3>Can my competitor be on the same card?</h3>
         <p>
-          No. Each card allows one advertiser per industry, so the first
-          business in a category holds that slot for the card. If your
-          slot is taken, the next card is the option.
+          No. Each card allows one advertiser per industry, as a planning
+          rule for a card confirmed in writing. Expressing interest does
+          not reserve an industry place, and there is no Seaside card today
+          for a competitor to appear on either.
         </p>
         <h3>How can a Seaside business get mail delivered in Seaside?</h3>
         <p>
-          Ask for a dedicated EDDM plan on Seaside carrier routes. The
-          quote is built on the actual route count, printing, postage,
-          design, and fees, and is confirmed in writing before any
-          purchase.
+          Ask for a dedicated solo EDDM plan on Seaside carrier routes.
+          That quote is separate from shared postcard interest. The quote
+          is built on the actual route count, printing, postage, design,
+          and fees, and is confirmed in writing before any purchase.
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            Check whether your industry slot is still open
+            Express interest in shared postcard planning
           </Link>
         </p>
       </section>
