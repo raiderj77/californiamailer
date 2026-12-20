@@ -14,11 +14,11 @@ const empty = {
   message: "",
 };
 export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
-  const dedicated = initial.serviceType === "eddm";
   const [form, setForm] = useState<typeof empty>({ ...empty, ...initial }),
     [sending, setSending] = useState(false),
     [submitted, setSubmitted] = useState(false),
     [error, setError] = useState("");
+  const dedicated = form.serviceType === "eddm";
   function field(key: keyof typeof empty, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
   }

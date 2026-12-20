@@ -20,7 +20,7 @@ export async function generateMetadata({
     openGraph: {
       title: "CaliforniaMailer",
       description: EDDM_DESCRIPTION,
-      url: "https://californiamailer.com",
+      url: "https://californiamailer.com/quote?service=eddm",
       siteName: "CaliforniaMailer",
       images: [
         {
