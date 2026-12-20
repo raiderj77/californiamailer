@@ -24,7 +24,7 @@ export async function generateMetadata({
       siteName: "CaliforniaMailer",
       images: [
         {
-          url: "/og-image.png",
+          url: "/og-eddm-quote.png",
           width: 1200,
           height: 630,
           alt: "CaliforniaMailer",
@@ -36,7 +36,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: "CaliforniaMailer",
       description: EDDM_DESCRIPTION,
-      images: ["/og-image.png"],
+      images: ["/og-eddm-quote.png"],
     },
   };
 }
