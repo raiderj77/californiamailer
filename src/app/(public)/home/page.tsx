@@ -3,8 +3,8 @@ import CoopCardSample from "@/components/CoopCardSample";
 import { CAMPAIGN_PLANNER_URL } from "@/lib/campaignPlanner";
 
 export const metadata = {
-  title: "6x11 Co-op Postcard Advertising — $199 a Spot | CaliforniaMailer",
-  description: "Put your business on a shared 6 x 11 postcard for North Salinas: 16 equal ad slots, one advertiser per industry per card, $199 per advertiser for the current card. Bigger 9 x 12 mailings are planned next.",
+  title: "Your Own Postcard or a Shared Local Mailing | CaliforniaMailer",
+  description: "Get a written quote for a postcard that features only your business on selected carrier routes anywhere in California, or share the current North Salinas 6 x 11 postcard for $199 per advertiser. No payment or reservation.",
   alternates: { canonical: "/" },
 };
 
@@ -29,13 +29,13 @@ export default function HomePage() {
     <section className="cm-hero cm-advertiser-hero">
       <div>
         <p className="cm-eyebrow">LOCAL CO-OP · CALIFORNIA DEDICATED MAIL</p>
-        <h1>A local offer.<br /><span>A place in the mailbox.</span></h1>
+        <h1>Your own postcard or a shared local mailing.</h1>
         <p className="cm-lead">Share a postcard with other businesses in Monterey County, starting in North Salinas, or get a quote for your own postcard on selected carrier routes anywhere in California.</p>
         <div className="cm-actions">
-          <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
-          <a className="cm-text-link" href="/quote?service=eddm">Get a dedicated mail quote</a>
+          <a className="cm-button" href="/quote?service=eddm">Get a dedicated mail quote</a>
+          <a className="cm-text-link" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
         </div>
-        <p className="cm-fine">No payment or reservation. <a href="#sample">See the planned 9 × 12 card sample.</a></p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p>
+        <p className="cm-fine">North Salinas shared card: $199 per advertiser. No payment or reservation. <a href="#sample">See the planned 9 × 12 card sample.</a></p><p className="cm-fine">Questions? Call <a href="tel:+18317896052">(831) 789-6052</a> or email <a href="mailto:hello@californiamailer.com">hello@californiamailer.com</a>.</p>
         <div className="cm-hero-facts"><span><strong>16</strong> equal ad slots total</span><span><strong>1</strong> advertiser per industry per card</span></div>
       </div>
       <div id="sample" tabIndex={-1}>

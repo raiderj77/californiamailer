@@ -14,6 +14,7 @@ const empty = {
   message: "",
 };
 export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
+  const dedicated = initial.serviceType === "eddm";
   const [form, setForm] = useState<typeof empty>({ ...empty, ...initial }),
     [sending, setSending] = useState(false),
     [submitted, setSubmitted] = useState(false),
@@ -54,7 +55,11 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
         <div>
           <p className="cm-eyebrow">LET’S PLAN YOUR MAILING</p>
           <h1>
-            {submitted ? "Request submitted." : "Start with your neighborhood."}
+            {submitted
+              ? "Request submitted."
+              : dedicated
+                ? "Get a quote for a postcard that’s only yours."
+                : "Start with your neighborhood."}
           </h1>
           {submitted ? (
             <div role="status">
@@ -69,10 +74,27 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
             </div>
           ) : (
             <>
-              <p>
-                Tell us where you want to reach and what you need. No payment,
-                mailing list, or account required.
-              </p>
+              {dedicated ? (
+                <>
+                  <p>
+                    Your business is the only advertiser on the card. Tell us
+                    which areas in California you want to reach, and we’ll
+                    confirm available carrier routes in your written quote.
+                  </p>
+                  <p>
+                    Looking for the $199 North Salinas shared card?{" "}
+                    <a className="cm-text-link" href="/plan">
+                      Plan a shared postcard instead
+                    </a>
+                    .
+                  </p>
+                </>
+              ) : (
+                <p>
+                  Tell us where you want to reach and what you need. No payment,
+                  mailing list, or account required.
+                </p>
+              )}
               <form className="cm-form" onSubmit={submit}>
                 <div className="cm-form-grid">
                   {[
