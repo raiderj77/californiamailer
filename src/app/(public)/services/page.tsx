@@ -82,7 +82,7 @@ export default function Services() {
               "coop",
               "Shared co-op postcard, Monterey County",
               "$199 per advertiser on the current card forming in North Salinas (6 × 11, about 2,443 homes). Planning is open across Monterey County; every other area is interest only. Registering interest does not reserve an ad slot.",
-              "Your business category, target community, offer, proposed household reach, and design needs. Co-op planning covers all of Monterey County. Outside North Salinas, interest only: no route, date, price, or reservation is promised until confirmed in writing. Exact local routes and availability are unconfirmed.",
+              "Your name, business, email, target area and a one-line offer. Phone is optional. Co-op planning covers all of Monterey County. Outside North Salinas, interest only: no route, date, price, or reservation is promised until confirmed in writing. Exact local routes and availability are unconfirmed.",
             ],
             [
               "design",
