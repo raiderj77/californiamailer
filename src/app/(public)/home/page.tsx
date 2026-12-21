@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const steps = [
-  ["01", "Choose the neighborhood", "Start with your service area, your business category, and a useful offer. The interactive planner helps you shape a starting plan."],
+  ["01", "Choose the neighborhood", "Tell us where you’d like to mail and what you’d like to offer. We’ll review your business category before confirming a plan."],
   ["02", "Make the offer easy to act on", "A clear headline, a reason to respond, and one simple next step. The shared package includes basic ad design and offer help, one revision, and written proof approval."],
   ["03", "Review the details together", "Before a purchase, review the routes, household count, final price, scope, refund terms, and schedule. Nothing prints without artwork approval."],
 ];
