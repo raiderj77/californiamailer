@@ -134,9 +134,10 @@ export default function PostcardAdvertisingSalinas() {
         <h2>How to choose</h2>
         <ul>
           <li>
-            <strong>Choose the Community Card</strong> if your customers live
-            in North Salinas, your industry slot is still open, and you want
-            the lowest cash cost to be in the mail.
+            <strong>Choose the Community Card:</strong> If you want to reach
+            North Salinas customers through a shared postcard, express
+            interest in the planned $199 card. Expressing interest does not
+            reserve a spot.
           </li>
           <li>
             <strong>Choose solo EDDM</strong> if you need the whole card for
