@@ -39,10 +39,20 @@ try {
         if (route === '/') {
           assert.match(copy, /reusable approved digital ad/);
           assert.match(copy, /actual mailing-acceptance evidence/);
+          // The homepage shows the labeled planned-card mockup image; the 16
+          // sample slots render only on /coop-board.
+          assert.equal(await page.locator('[data-sample-slot]').count(), 0, 'homepage renders no sample slots');
+          const sampleFigure = page.locator('#sample .cm-print-proof');
+          const sampleLabel = sampleFigure.locator('.cm-sample-label'); assert.ok(await sampleLabel.isVisible(), 'homepage sample label visible'); assert.equal((await sampleLabel.textContent()).trim(), 'Planned 9 × 12 sample');
+          const sampleImage = sampleFigure.getByRole('img', { name: /Monterey County postcard mockup/ });
+          assert.equal(await sampleImage.count(), 1, 'homepage postcard sample image present');
+          assert.ok(await sampleImage.evaluate(img => img.complete && img.naturalWidth > 0), 'homepage postcard sample image loaded');
         }
-        assert.equal(await page.locator('[data-sample-slot]').count(), 16);
-        const slots = await page.locator('[data-sample-slot]').evaluateAll(nodes => nodes.map(node => {const r = node.getBoundingClientRect(); return [r.width, r.height];}));
-        assert.ok(slots.every(([w,h]) => Math.abs(w-slots[0][0]) < 1 && Math.abs(h-slots[0][1]) < 1), 'equal slots');
+        if (route === '/coop-board') {
+          assert.equal(await page.locator('[data-sample-slot]').count(), 16);
+          const slots = await page.locator('[data-sample-slot]').evaluateAll(nodes => nodes.map(node => {const r = node.getBoundingClientRect(); return [r.width, r.height];}));
+          assert.ok(slots.every(([w,h]) => Math.abs(w-slots[0][0]) < 1 && Math.abs(h-slots[0][1]) < 1), 'equal slots');
+        }
       }
       await page.evaluate(axe.source);
       const violations = await page.evaluate(async () => (await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})).violations.filter(v => ['serious','critical'].includes(v.impact)).map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })));
