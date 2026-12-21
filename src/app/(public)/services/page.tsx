@@ -57,7 +57,7 @@ export default function Services() {
             <p><strong>Price:</strong> $199 per advertiser for the current 6 × 11 North Salinas card, about 2,443 homes. Planning is open across Monterey County; every other area is interest only, with no route, date, price, or reservation promised until confirmed in writing.</p>
             <p><strong>Who is on it:</strong> your business shares the card with other local businesses, one advertiser per defined industry per card, subject to review.</p>
             <p><strong>What is included:</strong> one equal ad slot, basic ad design and offer help, one revision, and written proof approval.</p>
-            <p><strong>What you enter:</strong> your business category, target community, offer, and design needs in the planner.</p>
+            <p><strong>What you enter:</strong> Tell us your name, business, email, target area and a one-line offer. Phone is optional.</p>
             <p><strong>What happens next:</strong> we record your interest, review category fit, and confirm any plan in writing. Registering interest does not reserve an ad slot.</p>
             <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a co-op mailing</a>
           </article>
