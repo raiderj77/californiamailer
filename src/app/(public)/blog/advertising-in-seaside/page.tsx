@@ -28,6 +28,7 @@ export const metadata = {
 export default function AdvertisingInSeaside() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <section className="cm-section">
         <p className="cm-eyebrow">ADVERTISER GUIDE</p>
         <h1>Advertising in Seaside: How Seaside Businesses Reach Nearby Shoppers</h1>
@@ -291,6 +292,7 @@ export default function AdvertisingInSeaside() {
           </Link>
         </p>
       </section>
+      </div>
     </PublicSiteShell>
   );
 }

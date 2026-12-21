@@ -68,21 +68,21 @@ export default function Services() {
       <section className="cm-section cm-tinted">
         <h2>What your quote should make clear.</h2>
         <div className="cm-grid">
-          <article>
+          <article className="cm-panel">
             <h3>What is included</h3>
             <p>
               Design, printing, preparation, delivery to the postal entry point,
               and any work you will handle yourself.
             </p>
           </article>
-          <article>
+          <article className="cm-panel">
             <h3>What it costs</h3>
             <p>
               Quantity, print specifications, postage assumptions, service
               charges, and applicable taxes or shipping.
             </p>
           </article>
-          <article>
+          <article className="cm-panel">
             <h3>What happens next</h3>
             <p>
               Proof review, written approval, payment terms, and the planned
@@ -94,6 +94,15 @@ export default function Services() {
           Quote requests are free. Checkout remains disabled; no order is placed
           until a separate agreement is reviewed and accepted.
         </p>
+      </section>
+      <section className="cm-final">
+        <p className="cm-eyebrow">READY WHEN YOU ARE</p>
+        <h2>Tell us where you want to reach.</h2>
+        <div className="cm-actions" style={{ justifyContent: "center" }}>
+          <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
+          <a className="cm-text-link" href="/quote?service=eddm">Get a dedicated mail quote</a>
+        </div>
+        <p className="cm-fine cm-final-note">Quote requests are free. No payment or reservation.</p>
       </section>
     </PublicSiteShell>
   );

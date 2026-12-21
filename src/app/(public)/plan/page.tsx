@@ -83,6 +83,8 @@ export default function PlanPage() {
         </p>
       </section>
 
+      <div className="cm-strip"><span>Interest only, no reservation</span><span>No payment collected here</span><span>Confirmed in writing before anything counts</span></div>
+
       <section className="cm-section cm-tinted">
         <div className="cm-grid cm-price-grid">
           <article className="cm-panel cm-featured">
@@ -162,7 +164,7 @@ export default function PlanPage() {
               </p>
             </div>
           ) : (
-            <form className="cm-form" onSubmit={submit}>
+            <div className="cm-panel"><form className="cm-form" onSubmit={submit}>
               <div>
                 <label htmlFor="plan-name">Your name</label>
                 <input
@@ -260,7 +262,7 @@ export default function PlanPage() {
               <p className="cm-fine">
                 Nonbinding. No payment is collected on this page.
               </p>
-            </form>
+            </form></div>
           )}
         </div>
       </section>

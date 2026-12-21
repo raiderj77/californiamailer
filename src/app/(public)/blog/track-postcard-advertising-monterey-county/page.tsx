@@ -18,12 +18,13 @@ export const metadata: Metadata = {
 export default function MontereyCountyPostcardTracking() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <article className="cm-section">
         <p className="cm-eyebrow">MONTEREY COUNTY ADVERTISER GUIDE</p>
         <h1>{title}</h1>
         <p>By CaliforniaMailer</p>
         <p className="cm-lead">A postcard can look great and still leave you guessing whether it brought in any business. If you run a salon, repair shop, or other local service business in Monterey County, solve the tracking problem before you approve the artwork. Decide what you want people to do, how you&apos;ll recognize a response, and how many new customers would make the mailing worthwhile.</p>
-        <Image src="/blog-media/postcard-response.png" alt="Four steps for tracking a postcard, from the card to a completed sale." width={1200} height={630} className="my-6 h-auto w-full max-w-3xl rounded-lg" />
+        <Image src="/blog-media/postcard-response.png" alt="Four steps for tracking a postcard, from the card to a completed sale." width={1200} height={630} className="cm-article-img" />
         <h2>Give the card one job</h2>
         <p>“See everything we offer” makes the reader figure out why to respond. Start with one service or special that makes sense for someone who lives nearby. A barber might invite new customers to book a first haircut. An auto shop might ask drivers to call about a service it can actually fit into its schedule. Those are examples, not offers currently running.</p>
         <p>Choose the area where the offer makes sense before you choose the card. A Seaside storefront might want nearby households that can easily stop in. A service business covering Marina and Monterey might plan separate route groups so it can tell which area responds. These are planning examples, not routes currently available.</p>
@@ -58,6 +59,7 @@ export default function MontereyCountyPostcardTracking() {
         <p>For delivery outside the current shared-card area, request a dedicated mailing quote. Tell us where you want the card to go and what you want readers to do. Routes, sizes, pricing, and mailing dates vary. A quote request is not an order or a reservation.</p>
         <p><Link href="/blog">Back to the advertiser guides</Link></p>
       </article>
+      </div>
     </PublicSiteShell>
   );
 }

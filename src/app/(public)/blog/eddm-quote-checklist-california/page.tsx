@@ -18,12 +18,13 @@ export const metadata: Metadata = {
 export default function CaliforniaEddmQuoteChecklist() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <article className="cm-section">
         <p className="cm-eyebrow">STATEWIDE ADVERTISER GUIDE</p>
         <h1>{title}</h1>
         <p>By CaliforniaMailer</p>
         <p className="cm-lead">If you&apos;re planning a dedicated mailing anywhere in California, don&apos;t compare the headline prices yet. One quote can include printing and preparation while another lists postage alone. Send each provider the same brief and ask them to break out the work. That makes it easier to compare the total and spot what you&apos;ll still have to do yourself.</p>
-        <Image src="/blog-media/eddm-quote-checklist.png" alt="Five details to gather before requesting a dedicated postcard mailing quote." width={1200} height={630} className="my-6 h-auto w-full max-w-3xl rounded-lg" />
+        <Image src="/blog-media/eddm-quote-checklist.png" alt="Five details to gather before requesting a dedicated postcard mailing quote." width={1200} height={630} className="cm-article-img" />
         <h2>Start with the area you actually serve</h2>
         <p>Give the city or ZIP codes you want to cover and add any areas you cannot service. If you&apos;re a contractor, flag where travel or appointment availability changes. If you&apos;re a storefront, use a realistic travel radius rather than saying “all of town.”</p>
         <p>USPS Every Door Direct Mail, or EDDM, uses selected carrier routes. For a business serving several California cities, list the target areas separately and ask for a breakout by city rather than treating the state as one mailing. A ZIP code is a starting point, not a promise to mail to every home in it or a way to pick individual households. Use the <a href="https://eddm.usps.com/eddm/select-routes.htm">USPS EDDM tool</a> to see route options; ask the provider to confirm the proposed routes and updated counts in writing.</p>
@@ -47,6 +48,7 @@ export default function CaliforniaEddmQuoteChecklist() {
         <p>Dedicated campaigns are quoted separately. A request is not an order or payment, and shared-card prices do not apply.</p>
         <p><Link href="/blog">Back to the advertiser guides</Link></p>
       </article>
+      </div>
     </PublicSiteShell>
   );
 }

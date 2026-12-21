@@ -19,6 +19,7 @@ export const metadata = {
 export default function PostcardAdvertisingSalinas() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <section className="cm-section">
         <p className="cm-eyebrow">ADVERTISER GUIDE</p>
         <h1>Postcard Advertising in Salinas: How the Community Card Works</h1>
@@ -192,6 +193,7 @@ export default function PostcardAdvertisingSalinas() {
           </Link>
         </p>
       </section>
+      </div>
     </PublicSiteShell>
   );
 }

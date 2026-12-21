@@ -95,7 +95,7 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
                   mailing list, or account required.
                 </p>
               )}
-              <form className="cm-form" onSubmit={submit}>
+              <div className="cm-panel"><form className="cm-form" onSubmit={submit}>
                 <div className="cm-form-grid">
                   {[
                     ["name", "Your name", "text"],
@@ -227,7 +227,7 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
                   information. Read our{" "}
                   <Link href="/privacy">privacy policy</Link>.
                 </p>
-              </form>
+              </form></div>
             </>
           )}
         </div>

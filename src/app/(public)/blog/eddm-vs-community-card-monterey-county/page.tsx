@@ -20,6 +20,7 @@ export const metadata = {
 export default function EddmVsCommunityCard() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <section className="cm-section">
         <p className="cm-eyebrow">ADVERTISER GUIDE</p>
         <h1>EDDM vs the Community Card for Monterey County Businesses</h1>
@@ -231,6 +232,7 @@ export default function EddmVsCommunityCard() {
           </Link>
         </p>
       </section>
+      </div>
     </PublicSiteShell>
   );
 }
