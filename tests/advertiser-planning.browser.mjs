@@ -72,7 +72,7 @@ try {
       console.log(`PASS ${width}px ${route}`);
     }
     await page.goto(base + '/plan', { waitUntil: 'networkidle' });
-    assert.equal(await page.getByRole('heading', { name: 'Plan a shared postcard.' }).count(), 1);
+    assert.equal(await page.getByRole('heading', { name: 'Plan a Monterey County shared postcard.' }).count(), 1);
     await page.locator('main').getByRole('link', { name: 'Get a dedicated mail quote' }).click();
     await page.waitForURL('**/quote?service=eddm');
     await page.waitForFunction(() => document.querySelector('#quote-service')?.value === 'eddm');

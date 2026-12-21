@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   openGraph: {
     title: "CaliforniaMailer",
-    description: "Shared postcard advertising that puts local businesses in North Salinas mailboxes.",
+    description: "Shared postcard advertising that puts Monterey County businesses in local mailboxes.",
     url: "https://californiamailer.com",
     siteName: "CaliforniaMailer",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CaliforniaMailer" }],

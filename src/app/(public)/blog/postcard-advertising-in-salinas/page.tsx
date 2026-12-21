@@ -36,7 +36,7 @@ export default function PostcardAdvertisingSalinas() {
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            See the open spots on the current North Salinas card
+            See the planned North Salinas card
           </Link>
         </p>
       </section>
@@ -134,9 +134,10 @@ export default function PostcardAdvertisingSalinas() {
         <h2>How to choose</h2>
         <ul>
           <li>
-            <strong>Choose the Community Card</strong> if your customers live
-            in North Salinas, your industry slot is still open, and you want
-            the lowest cash cost to be in the mail.
+            <strong>Choose the Community Card:</strong> If you want to reach
+            North Salinas customers through a shared postcard, express
+            interest in the planned $199 card. Expressing interest does not
+            reserve a spot.
           </li>
           <li>
             <strong>Choose solo EDDM</strong> if you need the whole card for
@@ -167,9 +168,9 @@ export default function PostcardAdvertisingSalinas() {
         </p>
         <h3>Can my competitor be on the same Community Card?</h3>
         <p>
-          No. Each card allows one advertiser per industry, so the first
-          business in a category holds that slot for the card. If your slot is
-          taken, the next card is the option.
+          No. Each card allows one advertiser per industry, as a planning
+          rule for a card confirmed in writing. Expressing interest does
+          not reserve an industry place.
         </p>
         <h3>How many homes does the Salinas Community Card reach?</h3>
         <p>
@@ -187,7 +188,7 @@ export default function PostcardAdvertisingSalinas() {
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            Check whether your industry slot is still open
+            Express interest in the North Salinas card
           </Link>
         </p>
       </section>

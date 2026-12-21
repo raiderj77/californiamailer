@@ -40,7 +40,7 @@ export default function AdvertisingInNorthSalinas() {
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            See the open spots on the current North Salinas card
+            See the planned North Salinas card
           </Link>
         </p>
       </section>
@@ -170,10 +170,11 @@ export default function AdvertisingInNorthSalinas() {
         <h2>How to choose</h2>
         <ul>
           <li>
-            <strong>Take a Community Card slot</strong> if your customers
-            live in North Salinas, your industry slot is still open, and
-            you want to reach about 2,443 homes for $199 with the print
-            and mailing handled.
+            <strong>Express interest in the North Salinas card</strong> if
+            your customers live in North Salinas and you want to reach
+            about 2,443 homes for $199 with the print and mailing handled.
+            Interest does not book or hold a slot; a place is confirmed in
+            writing.
           </li>
           <li>
             <strong>Ask about dedicated EDDM instead</strong> if you need
@@ -219,9 +220,9 @@ export default function AdvertisingInNorthSalinas() {
         </p>
         <h3>Can my competitor be on the same card?</h3>
         <p>
-          No. Each card allows one advertiser per industry, so the first
-          business in a category holds that slot for the card. If your
-          slot is taken, the next card is the option.
+          No. Each card allows one advertiser per industry, as a planning
+          rule for a card confirmed in writing. Expressing interest does
+          not reserve an industry place.
         </p>
         <h3>Does the card cover all of Salinas?</h3>
         <p>
@@ -231,7 +232,7 @@ export default function AdvertisingInNorthSalinas() {
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
-            Check whether your industry slot is still open
+            Express interest in the North Salinas card
           </Link>
         </p>
       </section>
