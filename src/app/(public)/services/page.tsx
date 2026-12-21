@@ -9,16 +9,73 @@ export const metadata = {
 export default function Services() {
   return (
     <PublicSiteShell>
+      <section className="cm-hero cm-interior-hero">
+        <div>
+          <p className="cm-eyebrow">LOCAL MAILING, CLEAR SCOPE</p>
+          <h1>
+            Make the next mailing
+            <br />a well-planned one.
+          </h1>
+          <p className="cm-lead">
+            Two mailing offers, compared side by side below: share one
+            postcard with other Monterey County businesses, or send a
+            postcard that features only yours anywhere in California. Tell
+            us what you have and where you want to reach. Your written quote
+            confirms the services available for your campaign.
+          </p>
+          <div className="cm-actions">
+            <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
+            <a className="cm-text-link" href="/quote?service=eddm">Get a dedicated mail quote</a>
+          </div>
+        </div>
+        <aside className="cm-panel cm-featured">
+          <p className="cm-eyebrow">THE TWO OFFERS AT A GLANCE</p>
+          <h2>Shared or dedicated?</h2>
+          <p>
+            <strong>Shared co-op card:</strong> $199 per advertiser on the
+            current North Salinas card only. Every other shared area is
+            interest only.
+          </p>
+          <p>
+            <strong>Dedicated EDDM:</strong> your business alone, quoted
+            separately on actual household count, printing, postage, design,
+            preparation, and fees. Shared-card prices do not apply.
+          </p>
+          <p className="cm-fine">
+            No payment or reservation on either offer. Final details are
+            confirmed in writing before any purchase.
+          </p>
+        </aside>
+      </section>
+      <section className="cm-section cm-tinted">
+        <p className="cm-eyebrow">COMPARE THE TWO OFFERS</p>
+        <h2>Share a card. Or make it all yours.</h2>
+        <div className="cm-grid cm-compare-grid">
+          <article className="cm-panel cm-featured">
+            <p className="cm-eyebrow">SHARED CO-OP POSTCARD</p>
+            <h3>One card, shared with local businesses</h3>
+            <p><strong>Price:</strong> $199 per advertiser for the current 6 × 11 North Salinas card, about 2,443 homes. Planning is open across Monterey County; every other area is interest only, with no route, date, price, or reservation promised until confirmed in writing.</p>
+            <p><strong>Who is on it:</strong> your business shares the card with other local businesses, one advertiser per defined industry per card, subject to review.</p>
+            <p><strong>What is included:</strong> one equal ad slot, basic ad design and offer help, one revision, and written proof approval.</p>
+            <p><strong>What you enter:</strong> your business category, target community, offer, and design needs in the planner.</p>
+            <p><strong>What happens next:</strong> we record your interest, review category fit, and confirm any plan in writing. Registering interest does not reserve an ad slot.</p>
+            <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a co-op mailing</a>
+          </article>
+          <article className="cm-panel">
+            <p className="cm-eyebrow">DEDICATED SOLO EDDM</p>
+            <h3>One card, only your business</h3>
+            <p><strong>Price:</strong> a separate custom quote. Individually quoted using actual household count, printing, postage, design, preparation, and fees. Shared-card prices do not apply.</p>
+            <p><strong>Who is on it:</strong> your business alone on a postcard mailed to selected carrier routes throughout California.</p>
+            <p><strong>What is included:</strong> the scope, design, and production work set out in your written quote.</p>
+            <p><strong>What you enter:</strong> your audience requirements, mailing method, and production needs in the quote form.</p>
+            <p><strong>What happens next:</strong> we review the scope, send a written estimate, and require written proof approval before production.</p>
+            <a className="cm-button" href="/quote?service=eddm">Request a dedicated EDDM quote</a>
+          </article>
+        </div>
+      </section>
       <section className="cm-section">
-        <p className="cm-eyebrow">LOCAL MAILING, CLEAR SCOPE</p>
-        <h1>
-          Make the next mailing
-          <br />a well-planned one.
-        </h1>
-        <p className="cm-lead">
-          Tell us what you have and where you want to reach. Your written quote
-          confirms the services available for your campaign.
-        </p>
+        <p className="cm-eyebrow">SERVICES IN DETAIL</p>
+        <h2>What to include in your request.</h2>
         <div className="cm-grid">
           {[
             [

@@ -484,7 +484,7 @@
 .cm-guide-grid { align-items: stretch; }
 .cm-guide-card { display: flex; flex-direction: column; }
 .cm-guide-card h2 { font-size: 1.45rem; line-height: 1.15; margin: 10px 0 12px; }
-.cm-guide-card p { flex: 1; }
+.cm-guide-card p:not(.cm-guide-meta) { flex: 1; }
 .cm-guide-meta { font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: #3d6284; }
 .cm-article .cm-section > * { max-width: 850px; }
 .cm-article .cm-section > table, .cm-article .cm-section > div { max-width: 1080px; }
@@ -492,4 +492,14 @@
 .cm-article table { border-collapse: collapse; }
 .cm-article th, .cm-article td { border: 1px solid #d9e1e9; padding: 10px 12px; text-align: left; font-size: .95rem; }
 .cm-article th { background: #f3f6fa; }
-@media (max-width: 760px) { .cm-article table { display: block; overflow-x: auto; } }
+@media (max-width: 760px) { .cm-article table { display: block; overflow-x: auto; } .cm-article th, .cm-article td { padding: 8px 6px; font-size: .85rem; } }
+
+/* Round 2 interior heroes (2026-12-20): plan, quote, services, and coop-board
+   open on the homepage hero pattern, headline and offer left, form or price
+   card right on desktop, stacked on phones. */
+.cm-interior-hero { grid-template-columns: 1.05fr 0.95fr; gap: 50px; align-items: start; }
+.cm-interior-hero h2 { font-size: 1.5rem; margin: 26px 0 12px; }
+.cm-compare-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1000px) { .cm-interior-hero { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .cm-compare-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .cm-panel { padding: 18px; } }
