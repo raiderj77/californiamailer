@@ -21,6 +21,7 @@ export const metadata = {
 export default function AdvertisingInNorthSalinas() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <section className="cm-section">
         <p className="cm-eyebrow">ADVERTISER GUIDE</p>
         <h1>Advertising in North Salinas: How to Reach About 2,443 Homes</h1>
@@ -236,6 +237,7 @@ export default function AdvertisingInNorthSalinas() {
           </Link>
         </p>
       </section>
+      </div>
     </PublicSiteShell>
   );
 }

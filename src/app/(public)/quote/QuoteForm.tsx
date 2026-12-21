@@ -51,7 +51,7 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
   }
   return (
     <PublicSiteShell>
-      <section className="cm-section cm-split cm-quote">
+      <section className="cm-hero cm-interior-hero cm-quote">
         <div>
           <p className="cm-eyebrow">LET’S PLAN YOUR MAILING</p>
           <h1>
@@ -74,6 +74,9 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
             </div>
           ) : (
             <>
+              <a className="cm-form-jump" href="#quote-form">
+                Go to the form
+              </a>
               {dedicated ? (
                 <>
                   <p>
@@ -95,7 +98,34 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
                   mailing list, or account required.
                 </p>
               )}
-              <form className="cm-form" onSubmit={submit}>
+              <h2>The offers</h2>
+              <p>
+                A dedicated postcard features only your business and is quoted
+                on its own, using actual household count, printing, postage,
+                design, preparation, and fees. The shared card is separate:
+                $199 per advertiser for the current North Salinas 6 × 11 card
+                only, and every other shared area is interest only.
+              </p>
+              <h2>What you need to enter</h2>
+              <p>
+                Your name, business, and email, an optional phone, what you
+                need, the city, ZIP codes, or neighborhoods you want to reach,
+                how many spots or pieces, and an optional note about your goal,
+                artwork, and timing.
+              </p>
+              <h2>What happens next</h2>
+              <p>
+                We review your request, send a written quote, and require your
+                written proof approval before any production. The full steps
+                are below the form. No charge, order, or mailing reservation
+                is created by this form.
+              </p>
+            </>
+          )}
+        </div>
+        <div>
+          {!submitted ? (
+              <div className="cm-panel"><form className="cm-form" id="quote-form" tabIndex={-1} onSubmit={submit}>
                 <div className="cm-form-grid">
                   {[
                     ["name", "Your name", "text"],
@@ -227,10 +257,11 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
                   information. Read our{" "}
                   <Link href="/privacy">privacy policy</Link>.
                 </p>
-              </form>
-            </>
-          )}
+              </form></div>
+          ) : null}
         </div>
+      </section>
+      <section className="cm-section cm-tinted">
         <aside className="cm-panel">
           <h2>What happens next?</h2>
           <h3>1. Request review</h3>

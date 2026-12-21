@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PublicSiteShell from "@/components/PublicSiteShell";
+import { CAMPAIGN_PLANNER_URL } from "@/lib/campaignPlanner";
 
 export const metadata = {
   title: "Advertiser Guides | CaliforniaMailer",
@@ -7,6 +8,63 @@ export const metadata = {
     "Plain-language guides to postcard advertising and direct mail for Monterey County businesses and dedicated mailers across California.",
   alternates: { canonical: "/blog" },
 };
+
+const guides = [
+  {
+    href: "/blog/eddm-quote-checklist-california",
+    meta: "STATEWIDE CHECKLIST",
+    title: "What to send for an Every Door Direct Mail quote in California",
+    blurb: "A statewide checklist for comparing dedicated mailing quotes.",
+  },
+  {
+    href: "/blog/track-postcard-advertising-monterey-county",
+    meta: "MEASUREMENT",
+    title: "How Monterey County businesses can track postcard advertising",
+    blurb: "Set a measurable offer and track responses through completed sales.",
+  },
+  {
+    href: "/blog/postcard-advertising-in-salinas",
+    meta: "CITY GUIDE · NOVEMBER 30, 2026",
+    title: "Postcard Advertising in Salinas: How the Community Card Works",
+    blurb:
+      "The $199 Community Card slot, the planned reach of about 2,443 North Salinas homes, and how the cost compares with doing EDDM yourself.",
+  },
+  {
+    href: "/blog/advertising-in-north-salinas",
+    meta: "CITY GUIDE · DECEMBER 1, 2026",
+    title: "Advertising in North Salinas: How to Reach About 2,443 Homes",
+    blurb:
+      "The Phase 1 geography itself: who the roughly 2,443 North Salinas homes are right for, what a $199 Community Card slot covers, and when a different route plan is the honest call.",
+  },
+  {
+    href: "/blog/advertising-in-marina",
+    meta: "CITY GUIDE · DECEMBER 1, 2026",
+    title: "Advertising in Marina: How Marina Businesses Reach Nearby Shoppers",
+    blurb:
+      "The honest guide for Marina businesses: shared postcard planning is open to all of Monterey County for interest only, so Marina businesses can register interest in countywide shared-card planning. The current $199 Community Card is planned for about 2,443 North Salinas homes, not Marina homes, and a dedicated EDDM plan is the route for mail delivered in Marina itself.",
+  },
+  {
+    href: "/blog/advertising-in-seaside",
+    meta: "CITY GUIDE · DECEMBER 1, 2026",
+    title: "Advertising in Seaside: How Seaside Businesses Reach Nearby Shoppers",
+    blurb:
+      "The honest guide for Seaside businesses: shared postcard planning is open to all of Monterey County for interest only, so Seaside businesses can register interest in countywide shared-card planning. The current $199 Community Card is planned for about 2,443 North Salinas homes, not Seaside homes, and a dedicated EDDM plan is the route for mail delivered in Seaside itself.",
+  },
+  {
+    href: "/blog/advertising-in-monterey",
+    meta: "CITY GUIDE · DECEMBER 1, 2026",
+    title: "Advertising in Monterey: How Monterey Businesses Reach Nearby Shoppers",
+    blurb:
+      "The honest guide for Monterey businesses: shared postcard planning is open to all of Monterey County for interest only, so Monterey businesses can register interest in countywide shared-card planning. The current $199 Community Card is planned for about 2,443 North Salinas homes, not Monterey homes, and a dedicated EDDM plan is the route for mail delivered in Monterey itself.",
+  },
+  {
+    href: "/blog/eddm-vs-community-card-monterey-county",
+    meta: "COMPARISON · NOVEMBER 30, 2026",
+    title: "EDDM vs the Community Card for Monterey County Businesses",
+    blurb:
+      "Compare an example EDDM postage estimate for about 2,443 homes with the $199 shared Community Card slot.",
+  },
+];
 
 export default function BlogIndex() {
   return (
@@ -17,95 +75,26 @@ export default function BlogIndex() {
         <p className="cm-lead">
           How to plan a dedicated mailing across California, measure local postcard response, and compare shared and solo mailings.
         </p>
-        <article>
-          <h2>
-            <Link href="/blog/eddm-quote-checklist-california">
-              What to send for an Every Door Direct Mail quote in California
-            </Link>
-          </h2>
-          <p>A statewide checklist for comparing dedicated mailing quotes.</p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/track-postcard-advertising-monterey-county">
-              How Monterey County businesses can track postcard advertising
-            </Link>
-          </h2>
-          <p>Set a measurable offer and track responses through completed sales.</p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/postcard-advertising-in-salinas">
-              Postcard Advertising in Salinas: How the Community Card Works
-            </Link>
-          </h2>
-          <p>
-            The $199 Community Card slot, the planned reach of about 2,443 North Salinas homes, and how the cost compares with doing EDDM yourself.
-            Published November 30, 2026.
-          </p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/advertising-in-north-salinas">
-              Advertising in North Salinas: How to Reach About 2,443 Homes
-            </Link>
-          </h2>
-          <p>
-            The Phase 1 geography itself: who the roughly 2,443 North
-            Salinas homes are right for, what a $199 Community Card slot
-            covers, and when a different route plan is the honest call.
-            Published December 1, 2026.
-          </p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/advertising-in-marina">
-              Advertising in Marina: How Marina Businesses Reach Nearby Shoppers
-            </Link>
-          </h2>
-          <p>
-            The honest guide for Marina businesses: the current $199
-            Community Card is planned for about 2,443 North Salinas homes, not
-            Marina homes, and a dedicated EDDM plan is the route for mail
-            delivered in Marina itself. Published December 1, 2026.
-          </p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/advertising-in-seaside">
-              Advertising in Seaside: How Seaside Businesses Reach Nearby Shoppers
-            </Link>
-          </h2>
-          <p>
-            The honest guide for Seaside businesses: the current $199
-            Community Card is planned for about 2,443 North Salinas homes, not
-            Seaside homes, and a dedicated EDDM plan is the route for mail
-            delivered in Seaside itself. Published December 1, 2026.
-          </p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/advertising-in-monterey">
-              Advertising in Monterey: How Monterey Businesses Reach Nearby Shoppers
-            </Link>
-          </h2>
-          <p>
-            The honest guide for Monterey businesses: the current $199
-            Community Card is planned for about 2,443 North Salinas homes, not
-            Monterey homes, and a dedicated EDDM plan is the route for mail
-            delivered in Monterey itself. Published December 1, 2026.
-          </p>
-        </article>
-        <article>
-          <h2>
-            <Link href="/blog/eddm-vs-community-card-monterey-county">
-              EDDM vs the Community Card for Monterey County Businesses
-            </Link>
-          </h2>
-          <p>
-            Compare an example EDDM postage estimate for about 2,443 homes with the $199 shared Community Card slot. Published November 30, 2026.
-          </p>
-        </article>
+        <div className="cm-grid cm-guide-grid">
+          {guides.map((guide) => (
+            <article className="cm-panel cm-guide-card" key={guide.href}>
+              <p className="cm-guide-meta">{guide.meta}</p>
+              <h2>
+                <Link href={guide.href}>{guide.title}</Link>
+              </h2>
+              <p>{guide.blurb}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="cm-final">
+        <p className="cm-eyebrow">YOUR BUSINESS. YOUR NEIGHBORHOOD.</p>
+        <h2>Start with the plan that fits your routes.</h2>
+        <div className="cm-actions" style={{ justifyContent: "center" }}>
+          <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a shared postcard</a>
+          <a className="cm-text-link" href="/quote?service=eddm">Get a dedicated mail quote</a>
+        </div>
+        <p className="cm-fine cm-final-note">No payment or reservation.</p>
       </section>
     </PublicSiteShell>
   );

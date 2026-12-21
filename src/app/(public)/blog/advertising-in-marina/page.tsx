@@ -28,6 +28,7 @@ export const metadata = {
 export default function AdvertisingInMarina() {
   return (
     <PublicSiteShell>
+      <div className="cm-article">
       <section className="cm-section">
         <p className="cm-eyebrow">ADVERTISER GUIDE</p>
         <h1>Advertising in Marina: How Marina Businesses Reach Nearby Shoppers</h1>
@@ -287,6 +288,7 @@ export default function AdvertisingInMarina() {
           </Link>
         </p>
       </section>
+      </div>
     </PublicSiteShell>
   );
 }
