@@ -74,6 +74,9 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
             </div>
           ) : (
             <>
+              <a className="cm-form-jump" href="#quote-form">
+                Go to the form
+              </a>
               {dedicated ? (
                 <>
                   <p>
@@ -122,7 +125,7 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
         </div>
         <div>
           {!submitted ? (
-              <div className="cm-panel"><form className="cm-form" onSubmit={submit}>
+              <div className="cm-panel"><form className="cm-form" id="quote-form" tabIndex={-1} onSubmit={submit}>
                 <div className="cm-form-grid">
                   {[
                     ["name", "Your name", "text"],

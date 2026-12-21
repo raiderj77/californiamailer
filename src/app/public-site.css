@@ -503,3 +503,21 @@
 @media (max-width: 1000px) { .cm-interior-hero { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .cm-compare-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .cm-panel { padding: 18px; } }
+
+/* Mobile form jump (2026-12-20): on phones the interior hero stacks, so the
+   plan and quote pages open with a first-screen link that jumps to the form
+   and moves focus to it. Hidden above the mobile breakpoint; desktop is
+   unchanged. */
+.cm-form-jump { display: none; }
+@media (max-width: 760px) {
+  .cm-form-jump {
+    display: inline-block;
+    margin: 2px 0 14px;
+    padding: 11px 18px;
+    border: 1.5px solid #102c4b;
+    border-radius: 5px;
+    color: #102c4b;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}

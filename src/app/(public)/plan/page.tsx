@@ -60,6 +60,9 @@ export default function PlanPage() {
         <div>
           <p className="cm-eyebrow">SHARED POSTCARD PLANNER</p>
           <h1>Plan a Monterey County shared postcard.</h1>
+          <a className="cm-form-jump" href="#plan-form-heading">
+            Go to the form
+          </a>
           <p className="cm-lead">
             Register interest in a shared co-op mailing anywhere in Monterey
             County. The first card forming is the North Salinas card, $199 per
@@ -111,7 +114,9 @@ export default function PlanPage() {
           </p>
         </div>
         <div>
-          <h2>Send your interest brief.</h2>
+          <h2 id="plan-form-heading" tabIndex={-1}>
+            Send your interest brief.
+          </h2>
           {submitted ? (
             <div role="status">
               <p>
