@@ -1,11 +1,22 @@
 import Link from "next/link";
 import PublicSiteShell from "@/components/PublicSiteShell";
 
+const title = "Advertising in North Salinas: Shared Postcard Pilot | CaliforniaMailer";
+const description = "Explore the planned North Salinas shared postcard: about 2,443 homes and $199 listed per advertiser. Planning takes no payment and does not reserve a slot.";
+const articleUrl = "/blog/advertising-in-north-salinas";
+
 export const metadata = {
-  title: "Advertising in North Salinas: Reach About 2,443 Homes | CaliforniaMailer",
-  description:
-    "Advertising in North Salinas, explained for Monterey County businesses: the Community Card puts one business per industry in front of about 2,443 North Salinas homes for $199 per advertiser, with the print and mailing handled for you.",
-  alternates: { canonical: "/blog/advertising-in-north-salinas" },
+  title,
+  description,
+  alternates: { canonical: articleUrl },
+  openGraph: {
+    title,
+    description,
+    type: "article",
+    url: articleUrl,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CaliforniaMailer" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
 };
 
 // Checklist: 1 keyword congruent (slug, title, H1 all "Advertising in North Salinas"),
@@ -24,20 +35,21 @@ export default function AdvertisingInNorthSalinas() {
       <div className="cm-article">
       <section className="cm-section">
         <p className="cm-eyebrow">ADVERTISER GUIDE</p>
-        <h1>Advertising in North Salinas: How to Reach About 2,443 Homes</h1>
+        <h1>Advertising in North Salinas: How the Shared Postcard Pilot Works</h1>
         <p>
           By Jason Ramirez, CaliforniaMailer. Published December 1, 2026.
           Updated December 1, 2026.
         </p>
         <p className="cm-lead">
-          Fast answer: if your customers live in North Salinas, the current
-          Community Card is the simplest way into their mailboxes. One slot
-          on the shared 6x11 postcard puts your offer in front of about
-          2,443 North Salinas homes for $199 per advertiser, with design
-          help, printing, and mailing handled for the card. One business
-          per industry sits on each card, so your direct competitor is not
-          on the same mailing. Mailing the same homes on your own with USPS
-          EDDM Retail costs $635.18 in postage alone, before printing.
+          The North Salinas pilot lists $199 per advertiser for one slot on a
+          shared 6 × 11 postcard planned for about 2,443 homes. Final routes,
+          scope and total cost must be confirmed in writing. Planning takes no
+          payment and does not reserve a slot.
+        </p>
+        <p>
+          For comparison, a DIY EDDM Retail example for 2,443 addresses at
+          $0.26 per piece comes to $635.18 in postage alone, before printing
+          and design. Recheck the rate and route counts before mailing.
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
@@ -49,21 +61,15 @@ export default function AdvertisingInNorthSalinas() {
       <section className="cm-section cm-tinted">
         <h2>What advertising in North Salinas means here</h2>
         <p>
-          Advertising in North Salinas, in this article, means the Phase 1
-          Community Card mailing: a shared postcard delivered to about
-          2,443 homes in North Salinas, the northern part of Salinas in
-          Monterey County. It is route-based mail, not a named mailing
-          list. Every home on the selected routes gets the card, whether
-          the household has bought from you before or has never heard of
-          your business.
+          The current shared postcard pilot is planned for about 2,443 homes
+          in North Salinas, within Monterey County. It uses postal routes, not
+          a named mailing list. Final routes and scope must be confirmed in
+          writing.
         </p>
         <p>
-          It is not citywide Salinas coverage, and it is not a solo
-          postcard. Your ad is one of 16 equal slots on one 6x11 card,
-          eight on the front and eight on the back, shared with fifteen
-          other local businesses. What you give up in card space you get
-          back in cost: the print and postage of one big card are split
-          sixteen ways instead of landing on one business.
+          This is not citywide Salinas coverage or a solo postcard. The shared
+          6 × 11 card has up to 16 advertiser slots. Each advertiser takes
+          less space on the card than they would in a solo mailing.
         </p>
       </section>
 
@@ -71,11 +77,10 @@ export default function AdvertisingInNorthSalinas() {
         <h2>How the numbers in this article were checked</h2>
         <ul>
           <li>
-            <strong>Household count and price:</strong> the current
-            Community Card offer, about 2,443 North Salinas homes at $199
-            per advertiser for one equal slot on the 16-slot 6x11 card,
-            read on the CaliforniaMailer homepage on November 30, 2026 and
-            re-verified on December 1, 2026.
+            <strong>Planned household count and listed price:</strong> the{" "}
+            <Link href="/coop-board">North Salinas pilot</Link> lists $199 per
+            advertiser and about 2,443 planned homes. Final routes, scope and
+            total cost must be confirmed in writing.
           </li>
           <li>
             <strong>Postage rates:</strong> USPS lists EDDM Retail at $0.26
@@ -88,9 +93,9 @@ export default function AdvertisingInNorthSalinas() {
             and drop-off work are extra on a solo mailing.
           </li>
           <li>
-            <strong>Cost per home on the card:</strong> $199 divided by
-            about 2,443 homes is roughly 8 cents per home reached, for the
-            slot, the shared print run, and the mailing together.
+            <strong>Illustrative price per planned address:</strong> $199 divided
+            by about 2,443 planned homes is roughly 8 cents per planned home.
+            This is a comparison, not actual cost per delivered piece.
           </li>
         </ul>
         <h2>Reaching North Salinas homes, option by option</h2>
@@ -104,18 +109,18 @@ export default function AdvertisingInNorthSalinas() {
           </thead>
           <tbody>
             <tr>
-              <td>Cost to reach about 2,443 North Salinas homes</td>
-              <td>$199 per advertiser, all-in for the slot</td>
-              <td>$635.18 postage alone at $0.26 per piece Retail, plus printing and design</td>
+              <td>Illustrative cost for about 2,443 North Salinas homes</td>
+              <td>$199 listed per advertiser for the North Salinas pilot; final scope and total confirmed in writing.</td>
+              <td>$635.18 illustrative postage alone at $0.26 per piece Retail, plus printing and design</td>
             </tr>
             <tr>
               <td>Who is on the card</td>
-              <td>16 businesses, one equal slot each, one advertiser per industry</td>
+              <td>Up to 16 advertiser slots; one advertiser per industry per card, subject to category review</td>
               <td>Your business only, the whole card is yours</td>
             </tr>
             <tr>
               <td>Card size</td>
-              <td>Shared 6x11 card, your slot is one of 16</td>
+              <td>Shared 6 × 11 card with up to 16 advertiser slots</td>
               <td>Your choice within USPS flat rules</td>
             </tr>
             <tr>
@@ -125,7 +130,7 @@ export default function AdvertisingInNorthSalinas() {
             </tr>
             <tr>
               <td>Geography</td>
-              <td>The current card&apos;s North Salinas routes, about 2,443 homes</td>
+              <td>About 2,443 planned homes in North Salinas; final routes must be confirmed in writing</td>
               <td>Routes you pick yourself, within the 200 to 5,000 pieces per day per ZIP Retail limit</td>
             </tr>
           </tbody>
@@ -150,38 +155,31 @@ export default function AdvertisingInNorthSalinas() {
       <section className="cm-section cm-tinted">
         <h2>But my customers are not only in North Salinas</h2>
         <p>
-          That is the right objection, and it decides whether this card
-          fits you. The current card covers North Salinas only, about
-          2,443 homes. If most of your customers come from there, the card
-          puts your offer in the mailboxes of the neighborhood you already
-          serve, for $199. If your trade area is Marina, Seaside,
-          Monterey, or the south side of Salinas, this card is the wrong
-          geography today, and a dedicated EDDM plan quoted on your own
-          routes is the honest alternative. The bigger 9x12 card priced at
-          $499 to $799 per advertiser is a planned mailing of roughly 5,000
-          to 10,000 homes; those figures are indicative planning prices,
-          not checkout prices, and final routes, counts, and total cost
-          are confirmed in writing before any purchase.
+          The current shared card is planned for North Salinas only. Businesses
+          interested in other areas can <Link href="/plan">express interest in
+          countywide shared-card planning</Link>, with no route, date, price or
+          reservation promised. If you want your own card on your own routes,
+          <Link href="/quote?service=eddm">request a dedicated EDDM quote</Link>.
+          The larger 9 × 12 concept is separate: about 5,000 to 10,000 homes
+          and $499 to $799 per advertiser are planning figures, not checkout
+          prices. Final routes, counts and total cost require written
+          confirmation before any purchase.
         </p>
         <p>
-          <Link className="cm-button" href="/quote">
-            Get a written quote for a Community Card slot
+          <Link className="cm-button" href="/plan">
+            Express interest in a shared postcard
           </Link>
         </p>
         <h2>How to choose</h2>
         <ul>
           <li>
             <strong>Express interest in the North Salinas card</strong> if
-            your customers live in North Salinas and you want to reach
-            about 2,443 homes for $199 with the print and mailing handled.
-            Interest does not book or hold a slot; a place is confirmed in
-            writing.
+            the planned reach fits your customers. Planning takes no payment
+            and does not reserve a slot.
           </li>
           <li>
-            <strong>Ask about dedicated EDDM instead</strong> if you need
-            routes outside North Salinas, the whole card to yourself, or
-            your own mailing dates, and you can carry $635.18 in postage
-            plus printing for the same reach.
+            <strong><Link href="/quote?service=eddm">Ask about dedicated EDDM</Link></strong>
+            if you need your own card, routes or mailing dates.
           </li>
           <li>
             <strong>Wait</strong> if you cannot honor the offer you would
@@ -206,30 +204,34 @@ export default function AdvertisingInNorthSalinas() {
 
       <section className="cm-section">
         <h2>Frequently asked questions</h2>
-        <h3>How many homes does advertising in North Salinas reach?</h3>
+        <h3>How many homes are planned for the North Salinas pilot?</h3>
         <p>
-          The current Community Card reaches about 2,443 North Salinas
-          homes. It is one shared 6x11 postcard with 16 equal ad slots,
-          mailed to the selected North Salinas routes.
+          The pilot is planned for about 2,443 North Salinas homes on one
+          shared 6 × 11 postcard with up to 16 advertiser slots. Final routes
+          and scope must be confirmed in writing.
         </p>
         <h3>How much does it cost to advertise to North Salinas homes?</h3>
         <p>
-          One slot on the current card is $199 per advertiser, all-in for
-          the slot, basic design help, printing, and mailing. Mailing the
-          same homes yourself with EDDM Retail costs $635.18 in postage
-          alone, before printing.
+          The North Salinas pilot lists $199 per advertiser for one slot on a
+          shared 6 × 11 postcard planned for about 2,443 homes. Final routes,
+          scope and total cost must be confirmed in writing. Planning takes no
+          payment and does not reserve a slot.
+          For comparison, a DIY EDDM Retail example for 2,443 addresses at
+          $0.26 per piece comes to $635.18 in postage alone, before printing
+          and design. Recheck the rate and route counts before mailing.
         </p>
         <h3>Can my competitor be on the same card?</h3>
         <p>
-          No. Each card allows one advertiser per industry, as a planning
-          rule for a card confirmed in writing. Expressing interest does
-          not reserve an industry place.
+          The planning rule is one advertiser per industry per card, subject
+          to category review. Expressing interest does not reserve an industry
+          place.
         </p>
         <h3>Does the card cover all of Salinas?</h3>
         <p>
-          No. The current card covers North Salinas only, about 2,443
-          homes. Businesses that need other neighborhoods can ask about a
-          dedicated EDDM plan on their own routes, quoted separately.
+          No. The current pilot is planned for about 2,443 North Salinas homes.
+          Elsewhere in the county, businesses can <Link href="/plan">express
+          shared-card interest</Link> or request a separate <Link href="/quote?service=eddm">
+          dedicated EDDM quote</Link> on their own routes.
         </p>
         <p>
           <Link className="cm-button" href="/coop-board">
