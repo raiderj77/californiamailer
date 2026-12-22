@@ -92,6 +92,7 @@ export default function EddmVsCommunityCard() {
             <Link href="/coop-board">North Salinas pilot</Link> for about 2,443
             planned homes and $199 listed per advertiser. Final routes, scope
             and total cost must be confirmed in writing.
+          </li>
           <li>
             <strong>Do-it-yourself postage math:</strong> 2,443 homes times
             $0.26 equals $635.18. That is postage only. Printing, design, and
