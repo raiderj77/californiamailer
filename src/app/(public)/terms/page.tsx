@@ -22,6 +22,19 @@ export default function Terms() {
           timing, and payment terms must be confirmed in a separate written
           agreement before work begins.
         </p>
+        <h2>Shared postcard advertiser terms</h2>
+        <p>
+          A paid spot on the North Salinas shared card is governed by the
+          advertiser terms published in full on the{" "}
+          <a href="/coop-board#advertiser-terms">
+            North Salinas card page
+          </a>
+          : the free 48-hour category hold, the deposit and balance, the mail
+          trigger and drop-dead rule, refunds and cancellations, proof
+          approval, and the mailing evidence every advertiser receives. Those
+          terms cover that card only; every other area is interest only until
+          its own terms are published.
+        </p>
         <h2>Artwork and production</h2>
         <p>
           Only provide materials you have permission to use. Do not submit

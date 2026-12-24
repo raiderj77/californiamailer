@@ -47,5 +47,5 @@ export default async function QuotePage({
   searchParams: Promise<QuoteSearchParams>;
 }) {
   const initial = resolveQuoteInitial(await searchParams);
-  return <QuoteForm key={JSON.stringify([initial.serviceType, initial.city])} initial={initial} />;
+  return <QuoteForm key={JSON.stringify([initial.serviceType, initial.city, initial.category])} initial={initial} />;
 }

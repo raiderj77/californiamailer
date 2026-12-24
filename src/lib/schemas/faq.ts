@@ -25,7 +25,7 @@ export const californiaMailerFAQ: WithContext<FAQPage> = {
       "name": "How much does a CaliforniaMailer campaign cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "CaliforniaMailer provides written quotes based on the requested service, quantity, target area, printing, design, preparation, and postage assumptions. USPS currently lists EDDM Retail postage at $0.247 per eligible flat; verify current rates directly with USPS."
+        "text": "CaliforniaMailer provides written quotes based on the requested service, quantity, target area, printing, design, preparation, and postage assumptions. USPS lists EDDM Retail postage at $0.260 per eligible flat (USPS Notice 123, effective October 4, 2026); verify current rates directly with USPS."
       }
     },
     {
@@ -33,7 +33,7 @@ export const californiaMailerFAQ: WithContext<FAQPage> = {
       "name": "What is EDDM and how does it work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every Door Direct Mail (EDDM) is a USPS service for sending eligible mailpieces across selected postal carrier routes without purchasing a traditional address list. USPS currently lists EDDM Retail postage at $0.247 per eligible flat, and rates can change. Printing, design, preparation, and service costs are separate."
+        "text": "Every Door Direct Mail (EDDM) is a USPS service for sending eligible mailpieces across selected postal carrier routes without purchasing a traditional address list. USPS lists EDDM Retail postage at $0.260 per eligible flat (USPS Notice 123, effective October 4, 2026), and rates can change. Printing, design, preparation, and service costs are separate."
       }
     },
     {

@@ -6,10 +6,17 @@ export type QuoteInitial = {
   serviceType: QuoteService;
   city: string;
   quantity: string;
+  category: string;
 };
 
 function first(value: QuoteSearchParams[string]) {
   return Array.isArray(value) ? value[0] : value;
+}
+
+function cleanCategory(value: QuoteSearchParams[string]): string {
+  const raw = first(value);
+  if (typeof raw !== "string") return "";
+  return raw.trim().replace(/\s+/g, " ").slice(0, 60);
 }
 
 export function resolveQuoteInitial(params: QuoteSearchParams): QuoteInitial {
@@ -21,5 +28,6 @@ export function resolveQuoteInitial(params: QuoteSearchParams): QuoteInitial {
     serviceType,
     city: first(params.area)?.slice(0, 80) ?? "",
     quantity: serviceType === "coop" ? "1" : "2500",
+    category: cleanCategory(params.category),
   };
 }
