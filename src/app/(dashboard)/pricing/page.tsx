@@ -3,6 +3,7 @@
 import { useAuth } from '@/lib/AuthContext';
 import Sidebar from '@/components/Sidebar';
 import { useState } from 'react';
+import { RATE, EFFECTIVE, PRICE_SOURCE, RULES_SOURCE, retailReferencePostage, breakEvenSlots } from '@/lib/eddmRetailReference';
 
 type CardSize = '4x6' | '6x9' | '6x11' | '9x12' | '8.5x11';
 type MailType = 'eddm-retail' | 'eddm-bmeu' | 'eddm-dscf' | 'eddm-nonprofit' | 'first-class-letter' | 'first-class-postcard' | 'marketing-mail';
@@ -32,11 +33,11 @@ const cardSizes: Record<CardSize, CardSizeInfo> = {
     description: 'Popular size for targeted mailings. Not EDDM eligible.',
   },
   '6x11': {
-    name: '6.5x11 Postcard',
-    dimensions: '6.5" x 11"',
+    name: '6x11 Postcard',
+    dimensions: '6" x 11"',
     eddmEligible: true,
     printCost: { min: 0.08, max: 0.14 },
-    description: 'EDDM eligible. Great for co-op with 8-12 advertisers.',
+    description: 'Meets a size threshold; check actual postal eligibility.',
   },
   '9x12': {
     name: '9x12 Postcard',
@@ -54,26 +55,26 @@ const cardSizes: Record<CardSize, CardSizeInfo> = {
   },
 };
 
-const postageRates: Record<MailType, { name: string; rate: number; description: string }> = {
+const postageRates: Record<MailType, { name: string; rate: number | null; description: string }> = {
   'eddm-retail': {
     name: 'EDDM Retail',
-    rate: 0.247,
-    description: 'DIY drop-off at Post Office. Min 200, max 5,000/day per ZIP.',
+    rate: RATE,
+    description: 'Retail estimate; generally 200 to 5,000 pieces/day per ZIP.',
   },
   'eddm-bmeu': {
     name: 'EDDM BMEU (DDU)',
-    rate: 0.247,
-    description: 'Business Mail Entry Unit - DDU entry (best rate). No daily limits.',
+    rate: null,
+    description: 'Current commercial quote required.',
   },
   'eddm-dscf': {
     name: 'EDDM BMEU (DSCF)',
-    rate: 0.253,
-    description: 'Business Mail Entry Unit - DSCF entry.',
+    rate: null,
+    description: 'Current commercial quote required.',
   },
   'eddm-nonprofit': {
     name: 'EDDM Nonprofit',
-    rate: 0.157,
-    description: 'For qualified 501(c)(3) organizations. Range: $0.132-$0.181.',
+    rate: null,
+    description: 'Commercial nonprofit quotes require eligibility. EDDM Retail is not eligible for nonprofit prices.',
   },
   'first-class-letter': {
     name: 'First Class Letter',
@@ -104,7 +105,7 @@ export default function PricingPage() {
   // EDDM Calculator State
   const [eddmQuantity, setEddmQuantity] = useState(5000);
   const [eddmCardSize, setEddmCardSize] = useState<CardSize>('9x12');
-  const [eddmMailType, setEddmMailType] = useState<MailType>('eddm-bmeu');
+  const [eddmMailType, setEddmMailType] = useState<MailType>('eddm-retail');
   const [eddmPrintCost, setEddmPrintCost] = useState(0.12);
   const [eddmDesignCost, setEddmDesignCost] = useState(150);
   const [eddmShipping, setEddmShipping] = useState(0);
@@ -133,7 +134,9 @@ export default function PricingPage() {
   // EDDM Calculations
   const eddmPostage = postageRates[eddmMailType].rate;
   const eddmTotalPrint = eddmQuantity * eddmPrintCost;
-  const eddmTotalPostage = eddmQuantity * eddmPostage;
+  const eddmReference = retailReferencePostage(eddmQuantity);
+  const eddmValid = eddmPostage !== null && eddmReference !== null && [eddmPrintCost, eddmDesignCost, eddmShipping, eddmDiscount].every(n => Number.isFinite(n) && n >= 0) && eddmDiscount <= 100;
+  const eddmTotalPostage = eddmReference ?? 0;
   const eddmSubtotal = eddmTotalPrint + eddmTotalPostage + eddmDesignCost + eddmShipping;
   const eddmDiscountAmount = eddmSubtotal * (eddmDiscount / 100);
   const eddmTotal = eddmSubtotal - eddmDiscountAmount;
@@ -142,19 +145,22 @@ export default function PricingPage() {
   // Co-op Calculations
   const coopGrossRevenue = coopSoldSpots * coopPricePerSpot;
   const coopTotalPrint = coopQuantity * coopPrintCost;
-  const coopTotalPostage = coopQuantity * postageRates['eddm-bmeu'].rate;
+  const coopReference = retailReferencePostage(coopQuantity);
+  const coopValid = coopReference !== null && [coopPrintCost, coopDesignCost, coopShipping, coopDiscount, coopPricePerSpot].every(n => Number.isFinite(n) && n >= 0) && coopDiscount <= 100 && Number.isSafeInteger(coopSpots) && coopSpots > 0 && Number.isSafeInteger(coopSoldSpots) && coopSoldSpots >= 0 && coopSoldSpots <= coopSpots;
+  const coopTotalPostage = coopReference ?? 0;
   const coopTotalCost = coopTotalPrint + coopTotalPostage + coopDesignCost + coopShipping;
   const coopDiscountAmount = coopGrossRevenue * (coopDiscount / 100);
   const coopNetRevenue = coopGrossRevenue - coopDiscountAmount;
   const coopProfit = coopNetRevenue - coopTotalCost;
   const coopMargin = coopNetRevenue > 0 ? (coopProfit / coopNetRevenue) * 100 : 0;
   const coopFillRate = (coopSoldSpots / coopSpots) * 100;
-  const coopBreakeven = Math.ceil(coopTotalCost / coopPricePerSpot);
+  const coopBreakeven = breakEvenSlots(coopTotalCost, coopPricePerSpot, coopDiscount, coopSpots);
 
   // Solo Calculations
   const soloPostage = postageRates[soloMailType].rate;
   const soloTotalPrint = soloQuantity * soloPrintCost;
-  const soloTotalPostage = soloQuantity * soloPostage;
+  const soloValid = soloPostage !== null && Number.isSafeInteger(soloQuantity) && soloQuantity > 0 && (!soloMailType.startsWith('eddm') || cardSizes[soloCardSize].eddmEligible) && [soloPrintCost, soloDesignCost, soloClientPrice].every(n => Number.isFinite(n) && n >= 0);
+  const soloTotalPostage = soloQuantity * (soloPostage ?? 0);
   const soloTotalCost = soloTotalPrint + soloTotalPostage + soloDesignCost;
   const soloProfit = soloClientPrice - soloTotalCost;
   const soloMargin = soloClientPrice > 0 ? (soloProfit / soloClientPrice) * 100 : 0;
@@ -245,7 +251,7 @@ export default function PricingPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-2">✓ = EDDM Eligible (min 6.125&quot; x 11&quot;)</p>
+              <p className="text-xs text-gray-400 mt-2">✓ = Meets size threshold; verify actual flat-mail eligibility.</p>
             </div>
 
             {/* Postage Rates Reference */}
@@ -255,11 +261,11 @@ export default function PricingPage() {
                 {Object.entries(postageRates).map(([key, rate]) => (
                   <div key={key} className="flex justify-between items-center">
                     <span className="text-gray-700">{rate.name}</span>
-                    <span className="font-medium">${rate.rate.toFixed(3)}</span>
+                    <span className="font-medium">{rate.rate === null ? 'Quote required' : '$' + rate.rate.toFixed(3)}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-2">Rates as of 2025</p>
+              <p className="text-xs text-gray-400 mt-2">Retail reference effective {EFFECTIVE}: <a href={PRICE_SOURCE} className="underline">USPS Notice 123</a>. Other numeric rates are unverified planning assumptions; obtain current quotes.</p>
             </div>
 
             {/* Co-op Pricing Reference */}
@@ -317,9 +323,9 @@ export default function PricingPage() {
                   onChange={(e) => setEddmMailType(e.target.value as MailType)}
                   className="w-full border rounded-lg px-3 py-2"
                 >
-                  <option value="eddm-retail">EDDM Retail ($0.247)</option>
-                  <option value="eddm-bmeu">EDDM BMEU ($0.223)</option>
-                  <option value="eddm-nonprofit">EDDM Nonprofit ($0.157)</option>
+                  <option value="eddm-retail">EDDM Retail (${RATE.toFixed(3)})</option>
+                  <option value="eddm-bmeu">EDDM BMEU (quote required)</option>
+                  <option value="eddm-nonprofit">Commercial nonprofit (quote required)</option>
                 </select>
               </div>
               <div>
@@ -360,7 +366,9 @@ export default function PricingPage() {
                 />
               </div>
             </div>
-            <div className="bg-blue-50 rounded-lg p-4">
+            <p className="text-sm text-gray-600 mb-3">Retail postage reference only. Confirm route/day plan, postal eligibility and vendor costs. Over 5,000 pieces requires a compliant multi-day/multi-ZIP or commercial plan.</p>
+            {!eddmValid && <p role="status" className="text-sm text-red-700">Valid quantity/costs or a current commercial quote required.</p>}
+            {eddmValid && <div className="bg-blue-50 rounded-lg p-4">
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
                 <div>
                   <div className="text-sm text-gray-500">Print</div>
@@ -384,6 +392,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+            }
           </div>
 
           {/* Co-op Calculator */}
@@ -498,6 +507,9 @@ export default function PricingPage() {
                 />
               </div>
             </div>
+            <p className="text-sm text-gray-600 mb-3">Retail postage reference only, not a vendor quote or confirmed route/day plan. Include all actual costs before pricing.</p>
+            {!coopValid && <p role="status" className="text-sm text-red-700">Check quantity, costs, discount and slot capacity.</p>}
+            {coopValid && <>
             {/* Fill Rate Bar */}
             <div className="mb-4">
               <div className="flex justify-between text-sm mb-1">
@@ -537,7 +549,7 @@ export default function PricingPage() {
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Breakeven</div>
-                  <div className="text-lg font-bold">{coopBreakeven} spots</div>
+                  <div className="text-lg font-bold">{coopBreakeven === null ? 'Not feasible' : `${coopBreakeven} spots`}</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Per Home</div>
@@ -545,6 +557,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+            </>}
           </div>
 
           {/* Solo Calculator */}
@@ -585,7 +598,7 @@ export default function PricingPage() {
                   className="w-full border rounded-lg px-3 py-2"
                 >
                   {Object.entries(postageRates).map(([key, rate]) => (
-                    <option key={key} value={key}>{rate.name} (${rate.rate})</option>
+                    <option key={key} value={key}>{rate.name} ({rate.rate === null ? 'quote required' : '$' + rate.rate})</option>
                   ))}
                 </select>
               </div>
@@ -618,7 +631,9 @@ export default function PricingPage() {
                 />
               </div>
             </div>
-            <div className="bg-orange-50 rounded-lg p-4">
+            <p className="text-sm text-gray-600 mb-3">Planning only. Confirm mail class, actual piece, rates, vendor costs and routes before quoting.</p>
+            {!soloValid && <p role="status" className="text-sm text-red-700">Valid inputs, eligible card and confirmed postage required.</p>}
+            {soloValid && <div className="bg-orange-50 rounded-lg p-4">
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
                 <div>
                   <div className="text-sm text-gray-500">Print Cost</div>
@@ -646,6 +661,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+            }
           </div>
 
           {/* Reference Info */}
@@ -655,16 +671,16 @@ export default function PricingPage() {
               <div>
                 <strong>EDDM Requirements:</strong>
                 <ul className="list-disc ml-4 mt-1">
-                  <li>Min size: 6.125&quot; x 11&quot; or 4.25&quot; x 6&quot; (letter)</li>
-                  <li>Max size: 12&quot; x 15&quot;</li>
-                  <li>Min 200 pieces per mailing</li>
+                  <li>Length &gt;10.5&quot; OR height &gt;6.125&quot; OR thickness &gt;0.25&quot;; max 3.3 oz.</li>
+                  <li>Complete general flats dimensions and eligibility: <a href={RULES_SOURCE} className="underline">USPS DMM 143</a>.</li>
+                  <li>Generally 200 pieces minimum; USPS exceptions apply.</li>
                   <li>Max 5,000 pieces/day/ZIP (Retail)</li>
                 </ul>
               </div>
               <div>
                 <strong>Typical Print Costs:</strong>
                 <ul className="list-disc ml-4 mt-1">
-                  <li>6.5x11: $0.08-$0.14/pc</li>
+                  <li>6x11: $0.08-$0.14/pc (planning assumption only)</li>
                   <li>9x12: $0.10-$0.18/pc</li>
                   <li>Volume 10K+: Better rates</li>
                 </ul>
