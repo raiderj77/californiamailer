@@ -3,7 +3,7 @@
 import { useAuth } from '@/lib/AuthContext';
 import Sidebar from '@/components/Sidebar';
 import { useState } from 'react';
-import { RATE, EFFECTIVE, PRICE_SOURCE, RULES_SOURCE, retailReferencePostage, breakEvenSlots, parseNonnegativeInput, parseWholeInput, currencyCents, netSlotChargeCents } from '@/lib/eddmRetailReference';
+import { RATE, EFFECTIVE, PRICE_SOURCE, RULES_SOURCE, retailReferencePostage, breakEvenSlotsFromCents, parseNonnegativeInput, parseWholeInput, currencyCents, netSlotChargeCents, sharedRetailCostCents, formatCurrencyCents } from '@/lib/eddmRetailReference';
 
 type CardSize = '4x6' | '6x9' | '6x11' | '9x12' | '8.5x11';
 type MailType = 'eddm-retail' | 'eddm-bmeu' | 'eddm-dscf' | 'eddm-nonprofit' | 'first-class-letter' | 'first-class-postcard' | 'marketing-mail';
@@ -161,20 +161,21 @@ export default function PricingPage() {
   const eddmValid = eddmPostage !== null && eddmReference !== null && [eddmPrintCost, eddmDesignCost, eddmShipping, eddmDiscount].every(n => Number.isFinite(n) && n >= 0) && eddmDiscount <= 100 && currencyCents(eddmSubtotal) !== null && currencyCents(eddmTotal) !== null && Number.isFinite(eddmPerPiece);
 
   // Co-op Calculations
-  const coopSpotCents = currencyCents(coopPricePerSpot);
-  const coopNetSpotCents = netSlotChargeCents(coopPricePerSpot, coopDiscount);
-  const coopGrossRevenue = coopSoldSpots * (coopSpotCents ?? 0) / 100;
-  const coopTotalPrint = coopQuantity * coopPrintCost;
+  const coopSpotCents = currencyCents(coopPricePerSpotInput);
+  const coopNetSpotCents = netSlotChargeCents(coopPricePerSpotInput, coopDiscountInput);
+  const coopGrossRevenueCents = coopSoldSpots * (coopSpotCents ?? 0);
   const coopReference = retailReferencePostage(coopQuantity);
   
-  const coopTotalPostage = coopReference ?? 0;
-  const coopTotalCost = (currencyCents(coopTotalPrint + coopTotalPostage + coopDesignCost + coopShipping) ?? NaN) / 100;
-  const coopNetRevenue = coopSoldSpots * (coopNetSpotCents ?? 0) / 100;
-  const coopProfit = coopNetRevenue - coopTotalCost;
+    const coopCostCents = sharedRetailCostCents(coopQuantity, coopPrintCostInput, coopDesignCostInput, coopShippingInput);
+  const coopTotalCost = (coopCostCents ?? NaN) / 100;
+  const coopNetRevenueCents = coopSoldSpots * (coopNetSpotCents ?? 0);
+  const coopProfitCents = coopNetRevenueCents - (coopCostCents ?? NaN);
+  const coopNetRevenue = coopNetRevenueCents / 100;
+  const coopProfit = coopProfitCents / 100;
   const coopMargin = coopNetRevenue > 0 ? (coopProfit / coopNetRevenue) * 100 : 0;
   const coopFillRate = (coopSoldSpots / coopSpots) * 100;
-  const coopBreakeven = breakEvenSlots(coopTotalCost, coopPricePerSpot, coopDiscount, coopSpots);
-  const coopValid = coopReference !== null && [coopPrintCost, coopDesignCost, coopShipping, coopDiscount, coopPricePerSpot].every(n => Number.isFinite(n) && n >= 0) && coopDiscount <= 100 && Number.isSafeInteger(coopSpots) && coopSpots > 0 && Number.isSafeInteger(coopSoldSpots) && coopSoldSpots >= 0 && coopSoldSpots <= coopSpots && coopSpotCents !== null && coopNetSpotCents !== null && currencyCents(coopTotalCost) !== null && currencyCents(coopGrossRevenue) !== null && currencyCents(coopNetRevenue) !== null && Number.isFinite(coopProfit) && Number.isFinite(coopMargin);
+  const coopBreakeven = breakEvenSlotsFromCents(coopCostCents, coopNetSpotCents, coopSpots);
+  const coopValid = coopReference !== null && [coopPrintCost, coopDesignCost, coopShipping, coopDiscount, coopPricePerSpot].every(n => Number.isFinite(n) && n >= 0) && coopDiscount <= 100 && Number.isSafeInteger(coopSpots) && coopSpots > 0 && Number.isSafeInteger(coopSoldSpots) && coopSoldSpots >= 0 && coopSoldSpots <= coopSpots && coopSpotCents !== null && coopNetSpotCents !== null && coopCostCents !== null && Number.isSafeInteger(coopGrossRevenueCents) && Number.isSafeInteger(coopNetRevenueCents) && Number.isFinite(coopProfit) && Number.isFinite(coopMargin);
 
   // Solo Calculations
   const soloPostage = postageRates[soloMailType].rate;
@@ -550,16 +551,18 @@ export default function PricingPage() {
               <div className="grid grid-cols-2 md:grid-cols-6 gap-4 text-center">
                 <div>
                   <div className="text-sm text-gray-500">Gross Revenue</div>
-                  <div className="text-lg font-bold">${coopGrossRevenue.toLocaleString()}</div>
+                  <div className="text-lg font-bold">{formatCurrencyCents(coopGrossRevenueCents)}</div>
+                  <div className="text-sm text-gray-500 mt-1">Net after discount</div>
+                  <div className="text-sm font-bold">{formatCurrencyCents(coopNetRevenueCents)}</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Total Cost</div>
-                  <div className="text-lg font-bold">${coopTotalCost.toLocaleString()}</div>
+                  <div className="text-lg font-bold">{formatCurrencyCents(coopCostCents ?? NaN)}</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Net Profit</div>
                   <div className={`text-xl font-bold ${coopProfit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    ${coopProfit.toLocaleString()}
+                    {formatCurrencyCents(coopProfitCents)}
                   </div>
                 </div>
                 <div>

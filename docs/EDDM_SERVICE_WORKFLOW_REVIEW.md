@@ -20,7 +20,7 @@ Status: draft, no pricing/availability/checkout change, no production release. C
 | 5,000 / 10,000 aggregate reference | $1,300/$2,600 postage alone; above 5,000 not one Retail mailing for same ZIP/day. |
 | 6×11 vs thin 6×9 | Length >10.5 in or height >6.125 in or thickness >.25 in, <=3.3 oz; all other flats eligibility checked. |
 | BMEU / nonprofit | No fixed quote without verified carrier/vendor rate and eligibility; nonprofit not Retail. |
-| $1,500 cost, $199/spot, discount 0% vs 10% | 8 vs 9 spots; if only 8 spots with 10% discount, not feasible. Use rounded integer cents per net slot: $1,253.70 exactly fits 7 at 10% ($1,253.71 does not); $1,701.45 exactly fits 9 at 5% ($1,701.46 does not). |
+| $1,500 cost, $199/spot, discount 0% vs 10% | 8 vs 9 spots; if only 8 spots with 10% discount, not feasible. Use rounded integer cents per net slot: $1,253.70 exactly fits 7 at 10% ($1,253.71 does not); $1,701.45 exactly fits 9 at 5% ($1,701.46 does not). At $204.85/spot and 30% discount, rounded net per spot is $143.40; $1,434 exactly fits 10 ($1,434.01 does not). Half-up decimal and fractional print costs use exact integer arithmetic. |
 | Blank cost or quantity, fractional counts, negative/nonfinite costs, invalid discount/capacity, zero net price | Preserve raw input, hide total for invalid inputs; explicit zero costs/sold spots allowed, no infinite break-even. |
 | Artwork proof rejected or edited after approval | No print until final proof approved. |
 | Payment, postal acceptance and outcome | Only after owner authorization; no charge/reservation/live submission test. Evidence distinguishes acceptance, delivery status and sales. |

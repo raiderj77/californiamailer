@@ -6,7 +6,7 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const code = ts.transpileModule(read('../src/lib/eddmRetailReference.ts'), {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-const { RATE, EFFECTIVE, retailReferencePostage, breakEvenSlots, parseNonnegativeInput, parseWholeInput, netSlotChargeCents } =
+const { RATE, EFFECTIVE, retailReferencePostage, breakEvenSlots, parseNonnegativeInput, parseWholeInput, netSlotChargeCents, currencyCents, sharedRetailCostCents, breakEvenSlotsFromCents, formatCurrencyCents } =
   await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 
 test('dated Retail postage reference, not route eligibility', () => {
@@ -42,7 +42,7 @@ test('both dashboards use one reference and route API stays fail-closed', () => 
     assert.match(source, /10\.5&quot; OR height &gt;6\.125&quot; OR thickness &gt;0\.25&quot;/);
   }
   assert.match(pricing, /name: '6x11 Postcard'/);
-  assert.match(pricing, /breakEvenSlots\(coopTotalCost, coopPricePerSpot, coopDiscount, coopSpots\)/);
+  assert.match(pricing, /breakEvenSlotsFromCents\(coopCostCents, coopNetSpotCents, coopSpots\)/);
   assert.match(pricing, /eddmValid &&/);
   assert.match(pricing, /coopValid &&/);
   assert.match(pricing, /soloValid &&/);
@@ -68,4 +68,32 @@ test('raw input parsing rejects blank, fractional counts and nonfinite or malfor
   assert.match(pricing, /parseWholeInput\(eddmQuantityInput\)/);
   assert.match(pricing, /parseNonnegativeInput\(eddmPrintCostInput\)/);
   assert.match(pricing, /parseWholeInput\(coopSoldSpotsInput, true\)/);
+});
+
+test('exact half-up decimal cents including fractional print costs and safe boundaries', () => {
+  for (const [value, cents] of [[1.005, 101], ['1.005', 101], ['1.0049', 100], ['204.85', 20485], ['0', 0], ['.005', 1], ['90071992547409.91', Number.MAX_SAFE_INTEGER]]) {
+    assert.equal(currencyCents(value), cents);
+  }
+  for (const invalid of ['', '-1', '1e2', Infinity, NaN, '90071992547409.92']) assert.equal(currencyCents(invalid), null);
+  assert.equal(netSlotChargeCents(204.85, 30), 14340);
+  assert.equal(netSlotChargeCents('204.85', '30'), 14340);
+  assert.equal(netSlotChargeCents('204.85', '0'), 20485);
+  assert.equal(netSlotChargeCents('204.85', '100'), 0);
+  assert.equal(netSlotChargeCents('204.85', '100.01'), null);
+  assert.equal(netSlotChargeCents('2.01', '50'), 101);
+  assert.equal(netSlotChargeCents('4.99', '12.5'), 437);
+  assert.equal(breakEvenSlots('1434', '204.85', '30', 10), 10);
+  assert.equal(breakEvenSlots('1434.01', '204.85', '30', 10), null);
+  assert.equal(breakEvenSlots('0', '204.85', '100', 10), null);
+  assert.equal(breakEvenSlots('0', '204.85', '0', 10), 0);
+  assert.equal(sharedRetailCostCents(1, '0.745', '0', '0'), 101);
+  assert.equal(sharedRetailCostCents(2, '0.0025', '0', '0'), 53);
+  assert.equal(sharedRetailCostCents(2443, '0', '0', '0'), 63518);
+  assert.equal(sharedRetailCostCents(1, '', '0', '0'), null);
+  assert.equal(sharedRetailCostCents(1, '0', '90071992547409.91', '0'), null);
+  assert.equal(breakEvenSlotsFromCents(143400, 14340, 10), 10);
+  assert.equal(breakEvenSlotsFromCents(143401, 14340, 10), null);
+  assert.equal(formatCurrencyCents(143400), '$1,434.00');
+  assert.equal(formatCurrencyCents(-1), '-$0.01');
+  assert.equal(formatCurrencyCents(Number.MAX_SAFE_INTEGER), '$90,071,992,547,409.91');
 });
