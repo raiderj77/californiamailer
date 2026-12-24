@@ -6,7 +6,7 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const code = ts.transpileModule(read('../src/lib/eddmRetailReference.ts'), {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-const { RATE, EFFECTIVE, retailReferencePostage, breakEvenSlots } =
+const { RATE, EFFECTIVE, retailReferencePostage, breakEvenSlots, parseNonnegativeInput, parseWholeInput, netSlotChargeCents } =
   await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 
 test('dated Retail postage reference, not route eligibility', () => {
@@ -25,6 +25,12 @@ test('break-even respects discount and capacity', () => {
   assert.equal(breakEvenSlots(1500, 199, 100, 16), null);
   assert.equal(breakEvenSlots(1500, 0, 10, 16), null);
   assert.equal(breakEvenSlots(1500, 199, -1, 16), null);
+  assert.equal(netSlotChargeCents(199, 10), 17910);
+  assert.equal(breakEvenSlots(1253.70, 199, 10, 7), 7);
+  assert.equal(breakEvenSlots(1253.71, 199, 10, 7), null);
+  assert.equal(breakEvenSlots(1701.45, 199, 5, 9), 9);
+  assert.equal(breakEvenSlots(1701.46, 199, 5, 9), null);
+  assert.equal(netSlotChargeCents(30.01, 10), 2701);
 });
 
 test('both dashboards use one reference and route API stays fail-closed', () => {
@@ -42,4 +48,24 @@ test('both dashboards use one reference and route API stays fail-closed', () => 
   assert.match(pricing, /soloValid &&/);
   assert.match(lookup, /Verified route lookup is currently unavailable/);
   assert.match(read('../src/app/api/eddm-lookup/route.ts'), /ROUTE_DATA_UNAVAILABLE/);
+});
+
+test('raw input parsing rejects blank, fractional counts and nonfinite or malformed estimates', () => {
+  for (const raw of ['', ' ', '2.5', '-1', '0', 'NaN', 'Infinity', '1e2', '12x', '9007199254740992']) {
+    assert.ok(Number.isNaN(parseWholeInput(raw)), raw);
+  }
+  assert.equal(parseWholeInput('2443'), 2443);
+  assert.equal(parseWholeInput('0', true), 0);
+  assert.ok(Number.isNaN(parseWholeInput('', true)));
+  for (const raw of ['', ' ', '-1', 'NaN', 'Infinity', '1e2', '12x', '.', '1..2', '9'.repeat(400)]) {
+    assert.ok(Number.isNaN(parseNonnegativeInput(raw)), raw);
+  }
+  for (const [raw, n] of [['0', 0], ['0.00', 0], ['.12', .12], ['0.12', .12], ['2.5', 2.5]]) {
+    assert.equal(parseNonnegativeInput(raw), n);
+  }
+  const pricing = read('../src/app/(dashboard)/pricing/page.tsx');
+  assert.doesNotMatch(pricing, /parse(?:Int|Float)\(e\.target\.value\)/);
+  assert.match(pricing, /parseWholeInput\(eddmQuantityInput\)/);
+  assert.match(pricing, /parseNonnegativeInput\(eddmPrintCostInput\)/);
+  assert.match(pricing, /parseWholeInput\(coopSoldSpotsInput, true\)/);
 });
