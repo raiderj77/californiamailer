@@ -260,6 +260,15 @@ export default function PlanPage() {
               design and offer help, one revision, and written proof approval
               are included.
             </p>
+            <p>
+              The full advertiser terms for this card, including the free
+              48-hour category hold, the deposit, the refund rules, and the
+              mail trigger, are published on the{" "}
+              <Link className="cm-text-link" href="/coop-board#advertiser-terms">
+                North Salinas card page
+              </Link>
+              .
+            </p>
           </article>
           <article className="cm-panel">
             <p className="cm-eyebrow">SHARED · BIGGER MAILINGS · PLANNED</p>

@@ -32,6 +32,7 @@ export async function POST(request: NextRequest) {
   const phone = clean(body.phone, 40);
   const business = clean(body.business, 120);
   const serviceType = clean(body.serviceType, 20);
+  const category = clean(body.category, 60);
   const city = clean(body.city, 80);
   const quantity = clean(body.quantity, 40);
   const message = clean(body.message, 2_000);
@@ -49,6 +50,7 @@ export async function POST(request: NextRequest) {
     `Phone: ${phone || 'Not provided'}`,
     `Business: ${business}`,
     `Service: ${serviceType}`,
+    ...(category ? [`Category: ${category}`] : []),
     `Target city or area: ${city}`,
     `Quantity: ${quantity || 'Not specified'}`,
     '',

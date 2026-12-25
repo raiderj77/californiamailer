@@ -1,5 +1,7 @@
 import PublicSiteShell from "@/components/PublicSiteShell";
 import CoopCardSample from "@/components/CoopCardSample";
+import SpotMap from "@/components/SpotMap";
+import PilotTerms from "@/components/PilotTerms";
 import { CAMPAIGN_PLANNER_URL } from "@/lib/campaignPlanner";
 
 export const metadata = {
@@ -17,7 +19,7 @@ export default function Coop() {
           <h1>North Salinas co-op postcard</h1>
           <p className="cm-lead"><strong>$199 per advertiser</strong> for one equal slot on the 16-slot, 6 × 11 shared card, planned to reach about 2,443 homes.</p>
           <p>One advertiser per industry per card, subject to category review. Basic ad design and offer help, one revision, and written proof approval are included.</p>
-          <p>Planning is nonbinding and does not reserve a slot. The pilot does not collect payment, take deposits, or create a contract. Final routes, scope, and total cost must be confirmed in writing.</p>
+          <p>Planning is nonbinding and does not reserve a slot, and this website never collects payment. How a spot is actually booked, the deposit, the refunds, and the mail trigger are spelled out in the advertiser terms on this page, and anything you agree to is confirmed in writing first.</p>
         </div>
         <aside className="cm-panel cm-featured">
           <p className="cm-eyebrow">START HERE · CHOOSE YOUR AREA</p>
@@ -38,12 +40,23 @@ export default function Coop() {
           <p className="cm-fine">No payment or reservation, either way.</p>
         </aside>
       </section>
+      <section className="cm-section">
+        <p className="cm-eyebrow">THE CURRENT CARD · LIVE SPOT MAP</p>
+        <h2>Watch the North Salinas card fill up</h2>
+        <p>
+          Every spot on the card, its price, and whether your category is
+          still open, on one map. When a spot is claimed, its category is
+          named here; until then, every spot below is genuinely open.
+        </p>
+        <SpotMap />
+      </section>
       <section className="cm-section cm-tinted">
         <p className="cm-eyebrow">SHARED POSTCARD PLANNING · ALL OF MONTEREY COUNTY</p>
         <h2>Somewhere else in Monterey County?</h2>
         <p>Shared-card planning is open countywide. Enter your city, ZIP, or neighborhood in the planner and we will record your interest. North Salinas is the only card forming today, and its $199 price belongs to that card alone. For every other area, no route, date, price, or reservation is promised until we confirm in writing.</p>
         <a className="cm-button" href={CAMPAIGN_PLANNER_URL}>Plan a Monterey County shared postcard</a>
       </section>
+      <PilotTerms />
       <section className="cm-section cm-split">
         <div>
           <p className="cm-eyebrow">LARGER SHARED MAILINGS · PLANNED ONLY</p>

@@ -11,6 +11,7 @@ const empty = {
   serviceType: "coop",
   city: "",
   quantity: "1",
+  category: "",
   message: "",
 };
 export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
@@ -109,9 +110,9 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
               <h2>What you need to enter</h2>
               <p>
                 Your name, business, and email, an optional phone, what you
-                need, the city, ZIP codes, or neighborhoods you want to reach,
-                how many spots or pieces, and an optional note about your goal,
-                artwork, and timing.
+                need, your business category, the city, ZIP codes, or
+                neighborhoods you want to reach, how many spots or pieces, and
+                an optional note about your goal, artwork, and timing.
               </p>
               <h2>What happens next</h2>
               <p>
@@ -176,6 +177,21 @@ export default function QuoteForm({ initial }: { initial: QuoteInitial }) {
                     <option value="solo">Custom direct mail</option>
                     <option value="coop">Ask about a co-op mailing</option>
                   </select>
+                </div>
+                <div>
+                  <label htmlFor="quote-category">
+                    Business category (shared cards take one business per
+                    category)
+                  </label>
+                  <input
+                    id="quote-category"
+                    name="category"
+                    maxLength={60}
+                    autoComplete="off"
+                    placeholder="For example: Plumbing"
+                    value={form.category}
+                    onChange={(e) => field("category", e.target.value)}
+                  />
                 </div>
                 <div>
                   <label htmlFor="quote-area">

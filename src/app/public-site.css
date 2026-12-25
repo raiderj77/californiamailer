@@ -521,3 +521,21 @@
     text-decoration: none;
   }
 }
+
+/* North Salinas live spot map, category check, and advertiser terms
+   (2026-12-23). The map is the real state of the pilot card; the sample
+   figure below it is labeled fictional and reuses the sample card styles. */
+.cm-spot-stats { display: flex; flex-wrap: wrap; gap: 18px 34px; padding: 18px 0 4px; border-top: 1px solid #d9e1e9; margin-top: 22px; }
+.cm-spot-stats span { max-width: 190px; font-size: .88rem; }
+.cm-spot-stats strong { display: block; font-size: 1.7rem; line-height: 1.25; color: #102c4b; }
+.cm-spot-check { margin: 26px 0 8px; }
+.cm-spot-check label { display: block; font-weight: 600; font-size: 0.9rem; margin: 0 0 7px; color: #102c4b; }
+.cm-spot-check input { width: 100%; max-width: 430px; background: white; border: 1px solid #75867c; border-radius: 5px; padding: 12px; color: #102c4b; min-height: 48px; }
+.cm-spot-check input::placeholder { color: #62746b; }
+.cm-spot { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0; min-height: 110px; padding: 8px; background: #eef6ee; border: 1px dashed #5b7f5e; }
+.cm-spot span { font-size: .55rem; font-weight: 700; letter-spacing: .04em; color: #2f5233; }
+.cm-spot strong { font-size: .72rem; line-height: 1.2; color: #102c4b; }
+.cm-spot a { font-size: .78rem; font-weight: 700; color: #234e79; }
+.cm-spot-sample { margin-top: 30px; }
+#advertiser-terms h3 { margin-top: 26px; }
+@media (max-width: 760px) { .cm-spot-stats { gap: 14px 22px; } .cm-spot strong { font-size: .8rem; } .cm-spot span { font-size: .6rem; } }
