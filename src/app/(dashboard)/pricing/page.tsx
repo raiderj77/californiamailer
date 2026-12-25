@@ -3,6 +3,7 @@
 import { useAuth } from '@/lib/AuthContext';
 import Sidebar from '@/components/Sidebar';
 import { useState } from 'react';
+import { RATE, EFFECTIVE, PRICE_SOURCE, RULES_SOURCE, retailReferencePostage, breakEvenSlotsFromCents, parseNonnegativeInput, parseWholeInput, currencyCents, netSlotChargeCents, sharedRetailCostCents, formatCurrencyCents } from '@/lib/eddmRetailReference';
 
 type CardSize = '4x6' | '6x9' | '6x11' | '9x12' | '8.5x11';
 type MailType = 'eddm-retail' | 'eddm-bmeu' | 'eddm-dscf' | 'eddm-nonprofit' | 'first-class-letter' | 'first-class-postcard' | 'marketing-mail';
@@ -32,11 +33,11 @@ const cardSizes: Record<CardSize, CardSizeInfo> = {
     description: 'Popular size for targeted mailings. Not EDDM eligible.',
   },
   '6x11': {
-    name: '6.5x11 Postcard',
-    dimensions: '6.5" x 11"',
+    name: '6x11 Postcard',
+    dimensions: '6" x 11"',
     eddmEligible: true,
     printCost: { min: 0.08, max: 0.14 },
-    description: 'EDDM eligible. Great for co-op with 8-12 advertisers.',
+    description: 'Meets a size threshold; check actual postal eligibility.',
   },
   '9x12': {
     name: '9x12 Postcard',
@@ -54,26 +55,26 @@ const cardSizes: Record<CardSize, CardSizeInfo> = {
   },
 };
 
-const postageRates: Record<MailType, { name: string; rate: number; description: string }> = {
+const postageRates: Record<MailType, { name: string; rate: number | null; description: string }> = {
   'eddm-retail': {
     name: 'EDDM Retail',
-    rate: 0.247,
-    description: 'DIY drop-off at Post Office. Min 200, max 5,000/day per ZIP.',
+    rate: RATE,
+    description: 'Retail estimate; generally 200 to 5,000 pieces/day per ZIP.',
   },
   'eddm-bmeu': {
     name: 'EDDM BMEU (DDU)',
-    rate: 0.247,
-    description: 'Business Mail Entry Unit - DDU entry (best rate). No daily limits.',
+    rate: null,
+    description: 'Current commercial quote required.',
   },
   'eddm-dscf': {
     name: 'EDDM BMEU (DSCF)',
-    rate: 0.253,
-    description: 'Business Mail Entry Unit - DSCF entry.',
+    rate: null,
+    description: 'Current commercial quote required.',
   },
   'eddm-nonprofit': {
     name: 'EDDM Nonprofit',
-    rate: 0.157,
-    description: 'For qualified 501(c)(3) organizations. Range: $0.132-$0.181.',
+    rate: null,
+    description: 'Commercial nonprofit quotes require eligibility. EDDM Retail is not eligible for nonprofit prices.',
   },
   'first-class-letter': {
     name: 'First Class Letter',
@@ -102,62 +103,89 @@ export default function PricingPage() {
   const { user, loading, logout } = useAuth();
   
   // EDDM Calculator State
-  const [eddmQuantity, setEddmQuantity] = useState(5000);
+  const [eddmQuantityInput, setEddmQuantity] = useState('5000');
+  const eddmQuantity = parseWholeInput(eddmQuantityInput);
   const [eddmCardSize, setEddmCardSize] = useState<CardSize>('9x12');
-  const [eddmMailType, setEddmMailType] = useState<MailType>('eddm-bmeu');
-  const [eddmPrintCost, setEddmPrintCost] = useState(0.12);
-  const [eddmDesignCost, setEddmDesignCost] = useState(150);
-  const [eddmShipping, setEddmShipping] = useState(0);
-  const [eddmDiscount, setEddmDiscount] = useState(0);
+  const [eddmMailType, setEddmMailType] = useState<MailType>('eddm-retail');
+  const [eddmPrintCostInput, setEddmPrintCost] = useState('0.12');
+  const eddmPrintCost = parseNonnegativeInput(eddmPrintCostInput);
+  const [eddmDesignCostInput, setEddmDesignCost] = useState('150');
+  const eddmDesignCost = parseNonnegativeInput(eddmDesignCostInput);
+  const [eddmShippingInput, setEddmShipping] = useState('0');
+  const eddmShipping = parseNonnegativeInput(eddmShippingInput);
+  const [eddmDiscountInput, setEddmDiscount] = useState('0');
+  const eddmDiscount = parseNonnegativeInput(eddmDiscountInput);
 
   // Co-op Calculator State
-  const [coopQuantity, setCoopQuantity] = useState(10000);
+  const [coopQuantityInput, setCoopQuantity] = useState('10000');
+  const coopQuantity = parseWholeInput(coopQuantityInput);
   const [coopCardSize, setCoopCardSize] = useState<CardSize>('9x12');
-  const [coopSpots, setCoopSpots] = useState(10);
-  const [coopPricePerSpot, setCoopPricePerSpot] = useState(450);
-  const [coopPrintCost, setCoopPrintCost] = useState(0.12);
-  const [coopDesignCost, setCoopDesignCost] = useState(250);
-  const [coopShipping, setCoopShipping] = useState(75);
-  const [coopDiscount, setCoopDiscount] = useState(0);
-  const [coopSoldSpots, setCoopSoldSpots] = useState(8);
+  const [coopSpotsInput, setCoopSpots] = useState('10');
+  const coopSpots = parseWholeInput(coopSpotsInput);
+  const [coopPricePerSpotInput, setCoopPricePerSpot] = useState('450');
+  const coopPricePerSpot = parseNonnegativeInput(coopPricePerSpotInput);
+  const [coopPrintCostInput, setCoopPrintCost] = useState('0.12');
+  const coopPrintCost = parseNonnegativeInput(coopPrintCostInput);
+  const [coopDesignCostInput, setCoopDesignCost] = useState('250');
+  const coopDesignCost = parseNonnegativeInput(coopDesignCostInput);
+  const [coopShippingInput, setCoopShipping] = useState('75');
+  const coopShipping = parseNonnegativeInput(coopShippingInput);
+  const [coopDiscountInput, setCoopDiscount] = useState('0');
+  const coopDiscount = parseNonnegativeInput(coopDiscountInput);
+  const [coopSoldSpotsInput, setCoopSoldSpots] = useState('8');
+  const coopSoldSpots = parseWholeInput(coopSoldSpotsInput, true);
   const [marketType, setMarketType] = useState<'rural' | 'suburban' | 'premium'>('suburban');
 
   // Solo Calculator State
-  const [soloQuantity, setSoloQuantity] = useState(2500);
+  const [soloQuantityInput, setSoloQuantity] = useState('2500');
+  const soloQuantity = parseWholeInput(soloQuantityInput);
   const [soloCardSize, setSoloCardSize] = useState<CardSize>('6x9');
   const [soloMailType, setSoloMailType] = useState<MailType>('marketing-mail');
-  const [soloPrintCost, setSoloPrintCost] = useState(0.10);
-  const [soloDesignCost, setSoloDesignCost] = useState(200);
-  const [soloClientPrice, setSoloClientPrice] = useState(1500);
+  const [soloPrintCostInput, setSoloPrintCost] = useState('0.10');
+  const soloPrintCost = parseNonnegativeInput(soloPrintCostInput);
+  const [soloDesignCostInput, setSoloDesignCost] = useState('200');
+  const soloDesignCost = parseNonnegativeInput(soloDesignCostInput);
+  const [soloClientPriceInput, setSoloClientPrice] = useState('1500');
+  const soloClientPrice = parseNonnegativeInput(soloClientPriceInput);
 
   // EDDM Calculations
   const eddmPostage = postageRates[eddmMailType].rate;
   const eddmTotalPrint = eddmQuantity * eddmPrintCost;
-  const eddmTotalPostage = eddmQuantity * eddmPostage;
+  const eddmReference = retailReferencePostage(eddmQuantity);
+  
+  const eddmTotalPostage = eddmReference ?? 0;
   const eddmSubtotal = eddmTotalPrint + eddmTotalPostage + eddmDesignCost + eddmShipping;
   const eddmDiscountAmount = eddmSubtotal * (eddmDiscount / 100);
   const eddmTotal = eddmSubtotal - eddmDiscountAmount;
   const eddmPerPiece = eddmTotal / eddmQuantity;
+  const eddmValid = eddmPostage !== null && eddmReference !== null && [eddmPrintCost, eddmDesignCost, eddmShipping, eddmDiscount].every(n => Number.isFinite(n) && n >= 0) && eddmDiscount <= 100 && currencyCents(eddmSubtotal) !== null && currencyCents(eddmTotal) !== null && Number.isFinite(eddmPerPiece);
 
   // Co-op Calculations
-  const coopGrossRevenue = coopSoldSpots * coopPricePerSpot;
-  const coopTotalPrint = coopQuantity * coopPrintCost;
-  const coopTotalPostage = coopQuantity * postageRates['eddm-bmeu'].rate;
-  const coopTotalCost = coopTotalPrint + coopTotalPostage + coopDesignCost + coopShipping;
-  const coopDiscountAmount = coopGrossRevenue * (coopDiscount / 100);
-  const coopNetRevenue = coopGrossRevenue - coopDiscountAmount;
-  const coopProfit = coopNetRevenue - coopTotalCost;
+  const coopSpotCents = currencyCents(coopPricePerSpotInput);
+  const coopNetSpotCents = netSlotChargeCents(coopPricePerSpotInput, coopDiscountInput);
+  const coopGrossRevenueCents = coopSoldSpots * (coopSpotCents ?? 0);
+  const coopReference = retailReferencePostage(coopQuantity);
+  
+    const coopCostCents = sharedRetailCostCents(coopQuantity, coopPrintCostInput, coopDesignCostInput, coopShippingInput);
+  const coopTotalCost = (coopCostCents ?? NaN) / 100;
+  const coopNetRevenueCents = coopSoldSpots * (coopNetSpotCents ?? 0);
+  const coopProfitCents = coopNetRevenueCents - (coopCostCents ?? NaN);
+  const coopNetRevenue = coopNetRevenueCents / 100;
+  const coopProfit = coopProfitCents / 100;
   const coopMargin = coopNetRevenue > 0 ? (coopProfit / coopNetRevenue) * 100 : 0;
   const coopFillRate = (coopSoldSpots / coopSpots) * 100;
-  const coopBreakeven = Math.ceil(coopTotalCost / coopPricePerSpot);
+  const coopBreakeven = breakEvenSlotsFromCents(coopCostCents, coopNetSpotCents, coopSpots);
+  const coopValid = coopReference !== null && [coopPrintCost, coopDesignCost, coopShipping, coopDiscount, coopPricePerSpot].every(n => Number.isFinite(n) && n >= 0) && coopDiscount <= 100 && Number.isSafeInteger(coopSpots) && coopSpots > 0 && Number.isSafeInteger(coopSoldSpots) && coopSoldSpots >= 0 && coopSoldSpots <= coopSpots && coopSpotCents !== null && coopNetSpotCents !== null && coopCostCents !== null && Number.isSafeInteger(coopGrossRevenueCents) && Number.isSafeInteger(coopNetRevenueCents) && Number.isFinite(coopProfit) && Number.isFinite(coopMargin);
 
   // Solo Calculations
   const soloPostage = postageRates[soloMailType].rate;
   const soloTotalPrint = soloQuantity * soloPrintCost;
-  const soloTotalPostage = soloQuantity * soloPostage;
+  
+  const soloTotalPostage = soloQuantity * (soloPostage ?? 0);
   const soloTotalCost = soloTotalPrint + soloTotalPostage + soloDesignCost;
   const soloProfit = soloClientPrice - soloTotalCost;
   const soloMargin = soloClientPrice > 0 ? (soloProfit / soloClientPrice) * 100 : 0;
+  const soloValid = soloPostage !== null && Number.isSafeInteger(soloQuantity) && soloQuantity > 0 && (!soloMailType.startsWith('eddm') || cardSizes[soloCardSize].eddmEligible) && [soloPrintCost, soloDesignCost, soloClientPrice].every(n => Number.isFinite(n) && n >= 0) && currencyCents(soloTotalCost) !== null && currencyCents(soloClientPrice) !== null && Number.isFinite(soloMargin);
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center"><p>Loading...</p></div>;
@@ -245,7 +273,7 @@ export default function PricingPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-2">✓ = EDDM Eligible (min 6.125&quot; x 11&quot;)</p>
+              <p className="text-xs text-gray-400 mt-2">✓ = Meets size threshold; verify actual flat-mail eligibility.</p>
             </div>
 
             {/* Postage Rates Reference */}
@@ -255,11 +283,11 @@ export default function PricingPage() {
                 {Object.entries(postageRates).map(([key, rate]) => (
                   <div key={key} className="flex justify-between items-center">
                     <span className="text-gray-700">{rate.name}</span>
-                    <span className="font-medium">${rate.rate.toFixed(3)}</span>
+                    <span className="font-medium">{rate.rate === null ? 'Quote required' : '$' + rate.rate.toFixed(3)}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-gray-400 mt-2">Rates as of 2025</p>
+              <p className="text-xs text-gray-400 mt-2">Retail reference effective {EFFECTIVE}: <a href={PRICE_SOURCE} className="underline">USPS Notice 123</a>. Other numeric rates are unverified planning assumptions; obtain current quotes.</p>
             </div>
 
             {/* Co-op Pricing Reference */}
@@ -288,8 +316,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Quantity</label>
                 <input
                   type="number"
-                  value={eddmQuantity}
-                  onChange={(e) => setEddmQuantity(parseInt(e.target.value) || 0)}
+                  value={eddmQuantityInput}
+                  onChange={(e) => setEddmQuantity(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                   step="100"
                 />
@@ -301,7 +329,7 @@ export default function PricingPage() {
                   onChange={(e) => {
                     const size = e.target.value as CardSize;
                     setEddmCardSize(size);
-                    setEddmPrintCost((cardSizes[size].printCost.min + cardSizes[size].printCost.max) / 2);
+                    setEddmPrintCost(String((cardSizes[size].printCost.min + cardSizes[size].printCost.max) / 2));
                   }}
                   className="w-full border rounded-lg px-3 py-2"
                 >
@@ -317,17 +345,17 @@ export default function PricingPage() {
                   onChange={(e) => setEddmMailType(e.target.value as MailType)}
                   className="w-full border rounded-lg px-3 py-2"
                 >
-                  <option value="eddm-retail">EDDM Retail ($0.247)</option>
-                  <option value="eddm-bmeu">EDDM BMEU ($0.223)</option>
-                  <option value="eddm-nonprofit">EDDM Nonprofit ($0.157)</option>
+                  <option value="eddm-retail">EDDM Retail (${RATE.toFixed(3)})</option>
+                  <option value="eddm-bmeu">EDDM BMEU (quote required)</option>
+                  <option value="eddm-nonprofit">Commercial nonprofit (quote required)</option>
                 </select>
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1">Print Cost/Piece</label>
                 <input
                   type="number"
-                  value={eddmPrintCost}
-                  onChange={(e) => setEddmPrintCost(parseFloat(e.target.value) || 0)}
+                  value={eddmPrintCostInput}
+                  onChange={(e) => setEddmPrintCost(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                   step="0.01"
                 />
@@ -336,8 +364,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Design Cost</label>
                 <input
                   type="number"
-                  value={eddmDesignCost}
-                  onChange={(e) => setEddmDesignCost(parseFloat(e.target.value) || 0)}
+                  value={eddmDesignCostInput}
+                  onChange={(e) => setEddmDesignCost(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -345,8 +373,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Shipping</label>
                 <input
                   type="number"
-                  value={eddmShipping}
-                  onChange={(e) => setEddmShipping(parseFloat(e.target.value) || 0)}
+                  value={eddmShippingInput}
+                  onChange={(e) => setEddmShipping(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -354,13 +382,15 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Discount %</label>
                 <input
                   type="number"
-                  value={eddmDiscount}
-                  onChange={(e) => setEddmDiscount(parseFloat(e.target.value) || 0)}
+                  value={eddmDiscountInput}
+                  onChange={(e) => setEddmDiscount(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
             </div>
-            <div className="bg-blue-50 rounded-lg p-4">
+            <p className="text-sm text-gray-600 mb-3">Retail postage reference only. Confirm route/day plan, postal eligibility and vendor costs. Over 5,000 pieces requires a compliant multi-day/multi-ZIP or commercial plan.</p>
+            {!eddmValid && <p role="status" className="text-sm text-red-700">Valid quantity/costs or a current commercial quote required.</p>}
+            {eddmValid && <div className="bg-blue-50 rounded-lg p-4">
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
                 <div>
                   <div className="text-sm text-gray-500">Print</div>
@@ -384,6 +414,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+            }
           </div>
 
           {/* Co-op Calculator */}
@@ -394,8 +425,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Quantity</label>
                 <input
                   type="number"
-                  value={coopQuantity}
-                  onChange={(e) => setCoopQuantity(parseInt(e.target.value) || 0)}
+                  value={coopQuantityInput}
+                  onChange={(e) => setCoopQuantity(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                   step="1000"
                 />
@@ -407,7 +438,7 @@ export default function PricingPage() {
                   onChange={(e) => {
                     const size = e.target.value as CardSize;
                     setCoopCardSize(size);
-                    setCoopPrintCost((cardSizes[size].printCost.min + cardSizes[size].printCost.max) / 2);
+                    setCoopPrintCost(String((cardSizes[size].printCost.min + cardSizes[size].printCost.max) / 2));
                   }}
                   className="w-full border rounded-lg px-3 py-2"
                 >
@@ -420,8 +451,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Total Spots</label>
                 <input
                   type="number"
-                  value={coopSpots}
-                  onChange={(e) => setCoopSpots(parseInt(e.target.value) || 1)}
+                  value={coopSpotsInput}
+                  onChange={(e) => setCoopSpots(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -432,7 +463,7 @@ export default function PricingPage() {
                   onChange={(e) => {
                     const type = e.target.value as 'rural' | 'suburban' | 'premium';
                     setMarketType(type);
-                    setCoopPricePerSpot((coopPricing[type].min + coopPricing[type].max) / 2);
+                    setCoopPricePerSpot(String((coopPricing[type].min + coopPricing[type].max) / 2));
                   }}
                   className="w-full border rounded-lg px-3 py-2"
                 >
@@ -445,8 +476,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Price/Spot</label>
                 <input
                   type="number"
-                  value={coopPricePerSpot}
-                  onChange={(e) => setCoopPricePerSpot(parseFloat(e.target.value) || 0)}
+                  value={coopPricePerSpotInput}
+                  onChange={(e) => setCoopPricePerSpot(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -454,18 +485,18 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Spots Sold</label>
                 <input
                   type="number"
-                  value={coopSoldSpots}
-                  onChange={(e) => setCoopSoldSpots(parseInt(e.target.value) || 0)}
+                  value={coopSoldSpotsInput}
+                  onChange={(e) => setCoopSoldSpots(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
-                  max={coopSpots}
+                  max={Number.isSafeInteger(coopSpots) && coopSpots > 0 ? coopSpots : undefined}
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1">Print Cost/Piece</label>
                 <input
                   type="number"
-                  value={coopPrintCost}
-                  onChange={(e) => setCoopPrintCost(parseFloat(e.target.value) || 0)}
+                  value={coopPrintCostInput}
+                  onChange={(e) => setCoopPrintCost(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                   step="0.01"
                 />
@@ -474,8 +505,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Design Cost</label>
                 <input
                   type="number"
-                  value={coopDesignCost}
-                  onChange={(e) => setCoopDesignCost(parseFloat(e.target.value) || 0)}
+                  value={coopDesignCostInput}
+                  onChange={(e) => setCoopDesignCost(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -483,8 +514,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Shipping</label>
                 <input
                   type="number"
-                  value={coopShipping}
-                  onChange={(e) => setCoopShipping(parseFloat(e.target.value) || 0)}
+                  value={coopShippingInput}
+                  onChange={(e) => setCoopShipping(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -492,12 +523,15 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Bundle Discount %</label>
                 <input
                   type="number"
-                  value={coopDiscount}
-                  onChange={(e) => setCoopDiscount(parseFloat(e.target.value) || 0)}
+                  value={coopDiscountInput}
+                  onChange={(e) => setCoopDiscount(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
             </div>
+            <p className="text-sm text-gray-600 mb-3">Retail postage reference only, not a vendor quote or confirmed route/day plan. Include all actual costs before pricing.</p>
+            {!coopValid && <p role="status" className="text-sm text-red-700">Check quantity, costs, discount and slot capacity.</p>}
+            {coopValid && <>
             {/* Fill Rate Bar */}
             <div className="mb-4">
               <div className="flex justify-between text-sm mb-1">
@@ -517,16 +551,18 @@ export default function PricingPage() {
               <div className="grid grid-cols-2 md:grid-cols-6 gap-4 text-center">
                 <div>
                   <div className="text-sm text-gray-500">Gross Revenue</div>
-                  <div className="text-lg font-bold">${coopGrossRevenue.toLocaleString()}</div>
+                  <div className="text-lg font-bold">{formatCurrencyCents(coopGrossRevenueCents)}</div>
+                  <div className="text-sm text-gray-500 mt-1">Net after discount</div>
+                  <div className="text-sm font-bold">{formatCurrencyCents(coopNetRevenueCents)}</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Total Cost</div>
-                  <div className="text-lg font-bold">${coopTotalCost.toLocaleString()}</div>
+                  <div className="text-lg font-bold">{formatCurrencyCents(coopCostCents ?? NaN)}</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Net Profit</div>
                   <div className={`text-xl font-bold ${coopProfit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                    ${coopProfit.toLocaleString()}
+                    {formatCurrencyCents(coopProfitCents)}
                   </div>
                 </div>
                 <div>
@@ -537,7 +573,7 @@ export default function PricingPage() {
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Breakeven</div>
-                  <div className="text-lg font-bold">{coopBreakeven} spots</div>
+                  <div className="text-lg font-bold">{coopBreakeven === null ? 'Not feasible' : `${coopBreakeven} spots`}</div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-500">Per Home</div>
@@ -545,6 +581,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+            </>}
           </div>
 
           {/* Solo Calculator */}
@@ -555,8 +592,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Quantity</label>
                 <input
                   type="number"
-                  value={soloQuantity}
-                  onChange={(e) => setSoloQuantity(parseInt(e.target.value) || 0)}
+                  value={soloQuantityInput}
+                  onChange={(e) => setSoloQuantity(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                   step="500"
                 />
@@ -568,7 +605,7 @@ export default function PricingPage() {
                   onChange={(e) => {
                     const size = e.target.value as CardSize;
                     setSoloCardSize(size);
-                    setSoloPrintCost((cardSizes[size].printCost.min + cardSizes[size].printCost.max) / 2);
+                    setSoloPrintCost(String((cardSizes[size].printCost.min + cardSizes[size].printCost.max) / 2));
                   }}
                   className="w-full border rounded-lg px-3 py-2"
                 >
@@ -585,7 +622,7 @@ export default function PricingPage() {
                   className="w-full border rounded-lg px-3 py-2"
                 >
                   {Object.entries(postageRates).map(([key, rate]) => (
-                    <option key={key} value={key}>{rate.name} (${rate.rate})</option>
+                    <option key={key} value={key}>{rate.name} ({rate.rate === null ? 'quote required' : '$' + rate.rate})</option>
                   ))}
                 </select>
               </div>
@@ -593,8 +630,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Client Price</label>
                 <input
                   type="number"
-                  value={soloClientPrice}
-                  onChange={(e) => setSoloClientPrice(parseFloat(e.target.value) || 0)}
+                  value={soloClientPriceInput}
+                  onChange={(e) => setSoloClientPrice(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
@@ -602,8 +639,8 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Print Cost/Piece</label>
                 <input
                   type="number"
-                  value={soloPrintCost}
-                  onChange={(e) => setSoloPrintCost(parseFloat(e.target.value) || 0)}
+                  value={soloPrintCostInput}
+                  onChange={(e) => setSoloPrintCost(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                   step="0.01"
                 />
@@ -612,13 +649,15 @@ export default function PricingPage() {
                 <label className="block text-sm font-medium mb-1">Design Cost</label>
                 <input
                   type="number"
-                  value={soloDesignCost}
-                  onChange={(e) => setSoloDesignCost(parseFloat(e.target.value) || 0)}
+                  value={soloDesignCostInput}
+                  onChange={(e) => setSoloDesignCost(e.target.value)}
                   className="w-full border rounded-lg px-3 py-2"
                 />
               </div>
             </div>
-            <div className="bg-orange-50 rounded-lg p-4">
+            <p className="text-sm text-gray-600 mb-3">Planning only. Confirm mail class, actual piece, rates, vendor costs and routes before quoting.</p>
+            {!soloValid && <p role="status" className="text-sm text-red-700">Valid inputs, eligible card and confirmed postage required.</p>}
+            {soloValid && <div className="bg-orange-50 rounded-lg p-4">
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
                 <div>
                   <div className="text-sm text-gray-500">Print Cost</div>
@@ -646,6 +685,7 @@ export default function PricingPage() {
                 </div>
               </div>
             </div>
+            }
           </div>
 
           {/* Reference Info */}
@@ -655,16 +695,16 @@ export default function PricingPage() {
               <div>
                 <strong>EDDM Requirements:</strong>
                 <ul className="list-disc ml-4 mt-1">
-                  <li>Min size: 6.125&quot; x 11&quot; or 4.25&quot; x 6&quot; (letter)</li>
-                  <li>Max size: 12&quot; x 15&quot;</li>
-                  <li>Min 200 pieces per mailing</li>
+                  <li>Length &gt;10.5&quot; OR height &gt;6.125&quot; OR thickness &gt;0.25&quot;; max 3.3 oz.</li>
+                  <li>Complete general flats dimensions and eligibility: <a href={RULES_SOURCE} className="underline">USPS DMM 143</a>.</li>
+                  <li>Generally 200 pieces minimum; USPS exceptions apply.</li>
                   <li>Max 5,000 pieces/day/ZIP (Retail)</li>
                 </ul>
               </div>
               <div>
                 <strong>Typical Print Costs:</strong>
                 <ul className="list-disc ml-4 mt-1">
-                  <li>6.5x11: $0.08-$0.14/pc</li>
+                  <li>6x11: $0.08-$0.14/pc (planning assumption only)</li>
                   <li>9x12: $0.10-$0.18/pc</li>
                   <li>Volume 10K+: Better rates</li>
                 </ul>

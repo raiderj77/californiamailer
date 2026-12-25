@@ -3,6 +3,7 @@
 import { useAuth } from '@/lib/AuthContext';
 import Sidebar from '@/components/Sidebar';
 import { useState } from 'react';
+import { RATE, EFFECTIVE, PRICE_SOURCE, RULES_SOURCE, ROUTE_TOOL, retailReferencePostage } from '@/lib/eddmRetailReference';
 
 interface CarrierRoute {
   zip: string;
@@ -36,15 +37,13 @@ export default function EDDMPage() {
     setSelectedRoutes(new Set());
 
     try {
-      // Note: USPS doesn't have a free public API for EDDM data
-      // This uses a mock/demo data approach
-      // For production, you'd need to integrate with USPS Web Tools or a third-party service
+      // Endpoint fails closed until a verified route provider exists.
       
       const response = await fetch(`/api/eddm-lookup?zip=${zipCode}`);
       const data = await response.json();
 
-      if (data.error) {
-        setError(data.error);
+      if (!response.ok || data.error) {
+        setError(data.error || 'Verified route data unavailable.');
       } else {
         setRoutes(data.routes || []);
       }
@@ -82,8 +81,7 @@ export default function EDDMPage() {
     .reduce((sum, r) => sum + r.business, 0);
 
   // EDDM pricing calculation
-  const eddmPostage = 0.223; // Current EDDM retail rate
-  const estimatedPostage = selectedTotal * eddmPostage;
+  const estimatedPostage = retailReferencePostage(selectedTotal);
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center"><p>Loading...</p></div>;
@@ -108,7 +106,7 @@ export default function EDDMPage() {
         </header>
         <main className="p-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">EDDM Route Lookup</h2>
-          <p className="text-gray-500 mb-6">Find carrier routes and household counts for Every Door Direct Mail</p>
+          <p className="text-gray-500 mb-6">Verified route lookup is currently unavailable. Confirm route IDs and current counts through USPS before quoting.</p>
 
           {/* Search Form */}
           <div className="bg-white rounded-lg shadow-sm border p-6 mb-6">
@@ -132,7 +130,8 @@ export default function EDDMPage() {
                 {searching ? 'Searching...' : 'Search Routes'}
               </button>
             </form>
-            {error && <p className="text-red-600 mt-2">{error}</p>}
+            <p className="text-sm text-gray-600 mt-3"><a className="underline" href={ROUTE_TOOL} target="_blank" rel="noreferrer">Open official USPS route tool</a>. Record source date, ZIP, route IDs, recipient type and verified count.</p>
+            {error && <p className="text-red-600 mt-2" role="status">{error}</p>}
           </div>
 
           {/* Selected Summary */}
@@ -147,8 +146,8 @@ export default function EDDMPage() {
                   <span className="font-medium">{selectedBusiness.toLocaleString()}</span> business
                 </div>
                 <div className="text-right">
-                  <div className="text-sm text-gray-500">Est. EDDM Postage</div>
-                  <div className="text-xl font-bold text-blue-600">${estimatedPostage.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
+                  <div className="text-sm text-gray-500">Retail reference postage (residential only)</div>
+                  <div className="text-xl font-bold text-blue-600">{estimatedPostage === null ? 'Select routes' : '$' + estimatedPostage.toLocaleString(undefined, { minimumFractionDigits: 2 })}</div>
                 </div>
               </div>
             </div>
@@ -224,9 +223,9 @@ export default function EDDMPage() {
           <div className="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
             <h4 className="font-medium text-yellow-800 mb-2">About EDDM</h4>
             <ul className="text-sm text-yellow-700 space-y-1">
-              <li>• Current EDDM Retail postage rate: $0.223 per piece</li>
-              <li>• Minimum 200 pieces, maximum 5,000 pieces per ZIP per day</li>
-              <li>• Mail pieces must be between 6.125&quot; x 11&quot; and 12&quot; x 15&quot;</li>
+              <li>• Retail reference: ${RATE.toFixed(3)} per piece effective {EFFECTIVE}; <a href={PRICE_SOURCE} className="underline">USPS Notice 123</a>. Not an all-in quote.</li>
+              <li>• Generally 200 pieces minimum and 5,000 pieces maximum per ZIP per day; USPS exceptions apply.</li>
+              <li>• Length &gt;10.5&quot; OR height &gt;6.125&quot; OR thickness &gt;0.25&quot;; maximum 3.3 oz. Complete flats eligibility: <a href={RULES_SOURCE} className="underline">USPS DMM 143</a>.</li>
               <li>• No mailing list required - reaches every address on selected routes</li>
             </ul>
           </div>
